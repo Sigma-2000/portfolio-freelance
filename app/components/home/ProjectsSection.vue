@@ -59,18 +59,25 @@ const projects = [
       >
         <!-- Grande image du projet -->
         <div class="project-card__visual">
-          <img
-            :src="project.image"
-            :alt="project.imageAlt"
-            class="project-card__image"
-            loading="lazy"
-            width="1200"
-            height="900"
-          />
+          <!-- Image cliquable vers l'étude de cas -->
+          <NuxtLink
+            :to="`/projets/${project.slug}`"
+            class="project-card__visual"
+            :aria-label="`Découvrir le projet ${project.title}`"
+          >
+            <img
+              :src="project.image"
+              :alt="project.imageAlt"
+              class="project-card__image"
+              loading="lazy"
+              width="1200"
+              height="900"
+            />
 
-          <span class="project-card__index">
-            {{ project.number }}
-          </span>
+            <span class="project-card__index" aria-hidden="true">
+              {{ project.number }}
+            </span>
+          </NuxtLink>
         </div>
 
         <!-- Informations du projet -->

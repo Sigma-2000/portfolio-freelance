@@ -157,7 +157,7 @@ export const projects: PortfolioProject[] = [
           "Dans le bâtiment, l’évaluation de l’impact environnemental mobilise de nombreuses données techniques. Excel est déjà un outil courant pour organiser les quantitatifs et suivre les projets.",
           "L’extension Vizcab permet d’accéder à des données environnementales depuis ce contexte familier, sans imposer un changement complet des habitudes de travail. J’ai participé au développement du produit pendant mon alternance, puis en tant que développeuse front-end.",
         ],
-        image: "/projects/vizcab.png",
+        image: "/projects/vizcab-contexte2.png",
         imageAlt:
           "Interface de l’extension Vizcab intégrée à l’environnement Excel",
         imageCaption:
@@ -171,7 +171,7 @@ export const projects: PortfolioProject[] = [
           "Le panneau latéral Excel impose des contraintes fortes : recherche, filtres, paramètres, sélection de fiches et résultats doivent rester compréhensibles dans une surface réduite.",
           "J’ai participé aux maquettes et aux choix UI/UX avec le designer et l’équipe métier. Nous avons travaillé sur la hiérarchie de l’information, les états de l’interface et la fluidité des interactions.",
         ],
-        image: "/projects/vizcab/recherche.webp",
+        image: "/projects/vizcab-recherche.png",
         imageAlt:
           "Captures des fonctions de recherche de données et d’analyse dans Vizcab",
         imageCaption: "Recherche, sélection et restitution de données métier.",

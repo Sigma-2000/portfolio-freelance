@@ -3,6 +3,7 @@ const navigation = [
   { label: "Réalisations", to: "/#realisations" },
   { label: "Offres", to: "/#offres" },
   { label: "À propos", to: "/#a-propos" },
+  { label: "Témoignages", to: "/#temoignages" },
 ];
 
 function scrollToTop() {

@@ -70,6 +70,20 @@ const otherFamilies = computed(() =>
           >
             {{ offer.title }}
           </h2>
+          <figure v-if="offer.image" class="offer-detail__service-figure">
+            <img
+              :src="offer.image"
+              :alt="offer.imageAlt || ''"
+              loading="lazy"
+            />
+
+            <figcaption
+              v-if="offer.imageCaption"
+              class="offer-detail__service-caption"
+            >
+              {{ offer.imageCaption }}
+            </figcaption>
+          </figure>
         </div>
 
         <div class="offer-detail__service-main">

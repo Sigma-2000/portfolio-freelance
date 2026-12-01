@@ -6,6 +6,9 @@ export interface OfferDetail {
   paragraphs: string[];
   benefits: string[];
   note?: string;
+  image?: string;
+  imageAlt?: string;
+  imageCaption?: string;
 }
 
 export interface OfferFamily {
@@ -36,6 +39,10 @@ export const offerFamilies: OfferFamily[] = [
         id: "audit-conseil",
         eyebrow: "01 / ANALYSER",
         title: "Audit & conseil",
+        image: "/offres/audit.png",
+        imageAlt: "Exemple d'analyse des performances d'un site web",
+        imageCaption:
+          "	Exemple d'audit technique : analyse des performances et des points d'amélioration d'un site.",
         hook: "Avant de développer, définissons ce dont votre projet a réellement besoin.",
         paragraphs: [
           "Nous échangeons autour de votre activité, de vos objectifs, de vos utilisateurs et de vos contraintes pour identifier les solutions pertinentes.",
@@ -52,6 +59,10 @@ export const offerFamilies: OfferFamily[] = [
         id: "refonte-ameliorations",
         eyebrow: "02 / FAIRE ÉVOLUER",
         title: "Refonte & améliorations",
+        image: "/offres/madile-refont.png",
+        imageAlt: "Exemple d'une refonte en cours",
+        imageCaption:
+          "Madile Nails - site existant et proposition de refonte en cours.",
         hook: "Conserver ce qui fonctionne, améliorer ce qui freine votre activité.",
         paragraphs: [
           "Un site peut perdre en efficacité lorsque son image, sa structure ou ses fonctionnalités ne correspondent plus à vos usages.",
@@ -68,6 +79,10 @@ export const offerFamilies: OfferFamily[] = [
         id: "maintenance-evolution",
         eyebrow: "03 / DANS LA DURÉE",
         title: "Maintenance & évolution",
+        image: "/offres/maintenance-evolution.svg",
+        imageAlt: "Svg illustrant une maintenance",
+        imageCaption:
+          "	Illustration des améliorations et évolutions possibles d'un site existant.",
         hook: "Un site ne s'arrête pas le jour de sa mise en ligne.",
         paragraphs: [
           "Après la mise en ligne, je reste disponible pour assurer les corrections nécessaires, améliorer l'existant et accompagner les évolutions de votre site au rythme de votre activité.",
@@ -98,7 +113,11 @@ export const offerFamilies: OfferFamily[] = [
         id: "site-essentiel",
         eyebrow: "01 / L'ESSENTIEL",
         title: "Site Essentiel",
+        image: "/offres/site-essentiel.png",
+        imageCaption:
+          "Concept de site vitrine pour une activité d'aménagement paysager.",
         hook: "Un site vitrine ne doit pas seulement présenter votre activité. Il doit donner envie de vous choisir.",
+
         paragraphs: [
           "Je conçois un site personnalisé pour valoriser votre savoir-faire et vos services, avec une navigation claire et une expérience adaptée aux mobiles et tablettes.",
           "Une base technique soignée vous permet de disposer d'un site professionnel, fiable et capable d'évoluer avec votre activité.",
@@ -111,8 +130,8 @@ export const offerFamilies: OfferFamily[] = [
           "Formulaire de contact",
           "Mise en ligne",
         ],
-        note: "1 à 2 options simples à définir ensemble : galerie, témoignages, FAQ, carte, réservation externe, blog, animations légères, newsletter ou réseaux sociaux.",
-      },
+        note: "Selon vos besoins, 1 à 2 options simples peuvent compléter le site : galerie, témoignages, FAQ, carte, prise de rendez-vous externe ou animations légères. Leur intégration est définie dans le devis.",
+      } /*
       {
         id: "site-signature",
         eyebrow: "02 / ALLER PLUS LOIN",
@@ -132,6 +151,31 @@ export const offerFamilies: OfferFamily[] = [
           "3D en option",
         ],
         note: "Le document d'offre prévoit 3 à 4 fonctionnalités avancées, définies sur devis selon leur complexité et le périmètre du projet.",
+      },*/,
+
+      {
+        id: "site-signature",
+        eyebrow: "02 / ALLER PLUS LOIN",
+        title: "Site Signature",
+        image: "/offres/site-signature.png",
+        imageAlt: "Concept de site signature",
+        imageCaption:
+          "	Concept de site avec expérience 3D interactive et direction artistique personnalisée.",
+        hook: "Un site à votre image, avec une expérience plus singulière et plus travaillée.",
+        paragraphs: [
+          "Cette formule s'adresse aux projets qui souhaitent aller plus loin dans leur identité visuelle, leur narration et leur expérience utilisateur. Le design, les animations et les interactions sont pensés pour créer un site mémorable sans sacrifier sa lisibilité.",
+          "Selon vos objectifs, le site peut intégrer des parcours plus élaborés, des contenus dynamiques, des animations personnalisées ou des connexions à des services externes.",
+          "Pour les besoins nécessitant une logique métier complexe, une gestion importante de données ou un système d'authentification spécifique, une prestation de développement sur mesure peut compléter le projet.",
+        ],
+        benefits: [
+          "Direction artistique et design personnalisé",
+          "Structure et parcours UX approfondis",
+          "Responsive, accessibilité et SEO",
+          "Animations et interactions personnalisées",
+          "Intégrations ciblées",
+          "Mise en ligne et accompagnement",
+        ],
+        note: "Le niveau de personnalisation, les animations et les fonctionnalités sont définis ensemble selon la complexité du projet. Les expériences 3D sont proposées en option.",
       },
     ],
   },
@@ -150,6 +194,9 @@ export const offerFamilies: OfferFamily[] = [
         id: "shopify",
         eyebrow: "01 / BOUTIQUE SHOPIFY",
         title: "E-commerce Shopify",
+        image: "/offres/e-commerce-shopify.png",
+        imageAlt: "Illustration e-commerce shopify",
+        imageCaption: "Illustration d'une boutique Shopify personnalisée.",
         hook: "Vendre en ligne avec une boutique personnalisée et facile à administrer.",
         paragraphs: [
           "Je conçois des boutiques Shopify qui mettent en avant vos produits et offrent un parcours d'achat fluide sur ordinateur comme sur mobile.",
@@ -169,6 +216,10 @@ export const offerFamilies: OfferFamily[] = [
         id: "e-commerce-sur-mesure",
         eyebrow: "02 / LIBERTÉ DE CONCEPTION",
         title: "E-commerce sur mesure",
+        image: "/projects/sigma2000-boutique.png",
+        imageAlt: "Réalisation d'un site de e-commerce personnalisé",
+        imageCaption:
+          "Sigma.2000 - aperçu d'une boutique e-commerce développée sur mesure.",
         hook: "Quand un fonctionnement standard ne suffit pas à votre manière de vendre.",
         paragraphs: [
           "Je conçois et développe une boutique autour de vos usages : catalogue spécifique, parcours d'achat personnalisé, paiement Stripe, comptes clients, administration ou gestion particulière des produits.",
@@ -214,12 +265,13 @@ export const offerFamilies: OfferFamily[] = [
           "Animations au scroll, scènes manipulables et catalogues virtuels sont envisagés au service du contenu et des usages.",
         ],
         benefits: [
-          "3D interactive et WebGL",
-          "Photogrammétrie",
-          "Visualisation produit",
+          "Modélisation et intégration 3D",
+          "Visualisation produit interactive",
+          "Photogrammétrie d'objets réels",
+          "Scènes WebGL",
           "Catalogue virtuel",
           "Animations au scroll",
-          "Valorisation patrimoniale",
+          "Valorisation patrimoniale et artistique",
         ],
         note: "La faisabilité, les performances et les supports sont à étudier en fonction de chaque expérience.",
       },
@@ -227,6 +279,10 @@ export const offerFamilies: OfferFamily[] = [
         id: "developpement-sur-mesure",
         eyebrow: "02 / DÉVELOPPEMENT",
         title: "Développement sur mesure",
+        image: "/projects/vizcab-contexte.png",
+        imageAlt: "Exemple développement sur mesure",
+        imageCaption:
+          "Vizcab - aperçu d'une interface métier intégrée à Excel.",
         hook: "Votre activité a ses propres besoins. Votre site peut s'y adapter.",
         paragraphs: [
           "Je développe des fonctionnalités spécifiques : multilingue, réservation, comptes utilisateurs, administration, recherche et filtres, cartes interactives, formulaires personnalisés, accessibilité ou connexion à des API.",

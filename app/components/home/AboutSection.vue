@@ -60,12 +60,9 @@ const pillars = [
             publics.
           </p>
 
-          <!-- À activer lorsque la page sera créée -->
-          <!--
-    <NuxtLink to="/a-propos" class="about-section__story-link">
-      Découvrir mon parcours <span aria-hidden="true">↗</span>
-    </NuxtLink>
-    -->
+          <NuxtLink to="/a-propos" class="about-section__story-link">
+            Découvrir mon parcours <span aria-hidden="true">↗</span>
+          </NuxtLink>
         </div>
       </div>
     </div>

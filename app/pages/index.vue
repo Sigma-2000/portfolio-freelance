@@ -4,6 +4,8 @@ import ProjectsSection from "~/components/home/ProjectsSection.vue";
 import OffersSection from "~/components/home/OffersSection.vue";
 import ContactSection from "~/components/home/ContactSection.vue";
 import AboutSection from "~/components/home/AboutSection.vue";
+import TestimonialSection from "~/components/home/TestimonialSection.vue";
+
 useSeoMeta({
   title: "Amélie Guyot — Développeuse web freelance",
   description:
@@ -17,6 +19,7 @@ useSeoMeta({
     <ProjectsSection />
     <OffersSection />
     <AboutSection />
+    <TestimonialSection />
     <ContactSection />
   </div>
 </template>
