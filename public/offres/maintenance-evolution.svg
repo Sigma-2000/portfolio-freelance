@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-labelledby="title desc">
+  <title id="title">Maintenance et évolution d'un site web</title>
+  <desc id="desc">Deux interfaces web stylisées reliées par une flèche, illustrant les améliorations progressives d'un site.</desc>
+  <rect width="960" height="540" fill="#F1E9E4"/>
+  <circle cx="128" cy="100" r="175" fill="#F7F3EC" opacity=".55"/>
+  <circle cx="855" cy="495" r="220" fill="#E6D8D2" opacity=".52"/>
+  <g transform="translate(80 122)">
+    <rect x="0" y="9" width="345" height="302" rx="8" fill="#826C66" opacity=".10"/>
+    <rect width="345" height="302" rx="8" fill="#FFFCF8" stroke="#D6CDC7" stroke-width="2"/>
+    <path d="M0 40H345" stroke="#D6CDC7" stroke-width="2"/>
+    <circle cx="22" cy="20" r="5" fill="#D0C6C1"/><circle cx="40" cy="20" r="5" fill="#D0C6C1"/><circle cx="58" cy="20" r="5" fill="#D0C6C1"/>
+    <rect x="24" y="65" width="133" height="12" rx="6" fill="#B8AFA9"/>
+    <rect x="24" y="90" width="202" height="7" rx="3.5" fill="#E1D9D3"/>
+    <rect x="24" y="106" width="175" height="7" rx="3.5" fill="#E1D9D3"/>
+    <rect x="24" y="135" width="297" height="99" rx="5" fill="#E9E1DB"/>
+    <rect x="45" y="155" width="119" height="58" rx="3" fill="#D6CBC4"/>
+    <rect x="182" y="160" width="115" height="7" rx="3.5" fill="#C9BDB6"/>
+    <rect x="182" y="178" width="95" height="6" rx="3" fill="#D3C7C0"/>
+    <rect x="182" y="193" width="105" height="6" rx="3" fill="#D3C7C0"/>
+    <rect x="24" y="253" width="91" height="22" rx="11" fill="#D2C7C0"/>
+    <rect x="127" y="253" width="76" height="22" rx="11" fill="#E5DCD6"/>
+  </g>
+  <g>
+    <circle cx="480" cy="272" r="35" fill="#FF6857"/>
+    <path d="M465 272h28m-10-10 10 10-10 10" fill="none" stroke="#111111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g transform="translate(535 103)">
+    <rect x="0" y="10" width="345" height="302" rx="8" fill="#826C66" opacity=".12"/>
+    <rect width="345" height="302" rx="8" fill="#FFFCF8" stroke="#D6CDC7" stroke-width="2"/>
+    <path d="M0 40H345" stroke="#D6CDC7" stroke-width="2"/>
+    <circle cx="22" cy="20" r="5" fill="#FF6857"/><circle cx="40" cy="20" r="5" fill="#E8C8B9"/><circle cx="58" cy="20" r="5" fill="#E8C8B9"/>
+    <rect x="24" y="65" width="143" height="12" rx="6" fill="#111111"/>
+    <rect x="24" y="90" width="205" height="7" rx="3.5" fill="#B9B0AA"/>
+    <rect x="24" y="106" width="162" height="7" rx="3.5" fill="#D4CBC4"/>
+    <rect x="24" y="135" width="297" height="99" rx="5" fill="#E2E9E6"/>
+    <rect x="45" y="155" width="119" height="58" rx="3" fill="#C3D7CD"/>
+    <path d="m94 192 14 14 27-32" fill="none" stroke="#487D6E" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="182" y="159" width="109" height="7" rx="3.5" fill="#6E9385"/>
+    <rect x="182" y="178" width="98" height="6" rx="3" fill="#9DB9AE"/>
+    <rect x="182" y="193" width="109" height="6" rx="3" fill="#9DB9AE"/>
+    <rect x="24" y="253" width="107" height="22" rx="11" fill="#111111"/>
+    <rect x="143" y="253" width="91" height="22" rx="11" fill="#DCE8E2"/>
+    <circle cx="306" cy="264" r="13" fill="#E2EFE7"/>
+    <path d="m300 264 4 4 8-9" fill="none" stroke="#487D6E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="16" letter-spacing="1.5" fill="#746760">
+    <text x="80" y="466">SITE EXISTANT</text>
+    <text x="535" y="466">SITE AMÉLIORÉ</text>
+  </g>
+  <path d="M80 482h345M535 482h345" stroke="#BCAFA7" stroke-width="1"/>
+</svg>
