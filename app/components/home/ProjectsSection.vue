@@ -8,7 +8,7 @@ const projects = [
     title: "Sigma.2000",
     description:
       "Une boutique e-commerce pensée pour mettre en valeur un univers artistique singulier.",
-    image: "/projects/sigma2000.png",
+    image: "/projects/sigma2000.webp",
     imageAlt: "Aperçu de la boutique e-commerce Sigma.2000",
     tags: ["E-commerce", "Design", "Développement"],
     theme: "sigma",
@@ -20,7 +20,7 @@ const projects = [
     title: "Vizcab",
     description:
       "Des interfaces métier pour faciliter l'exploration et l'utilisation des données.",
-    image: "/projects/vizcab.png",
+    image: "/projects/vizcab.webp",
     imageAlt: "Aperçu d'une interface du produit Vizcab",
     tags: ["SaaS", "Interface", "Data"],
     theme: "vizcab",

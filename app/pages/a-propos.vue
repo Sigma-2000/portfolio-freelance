@@ -70,7 +70,7 @@ const approach = [
         <div class="about-page__hero-grid">
           <div class="about-page__hero-heading">
             <img
-              src="/AG.png"
+              src="/AG.webp"
               class="about-page__image"
               alt="portrait Amélie Guyot "
               loading="lazy"

@@ -39,7 +39,7 @@ export const offerFamilies: OfferFamily[] = [
         id: "audit-conseil",
         eyebrow: "01 / ANALYSER",
         title: "Audit & conseil",
-        image: "/offres/audit.png",
+        image: "/offres/audit.webp",
         imageAlt: "Exemple d'analyse des performances d'un site web",
         imageCaption:
           "	Exemple d'audit technique : analyse des performances et des points d'amélioration d'un site.",
@@ -59,7 +59,7 @@ export const offerFamilies: OfferFamily[] = [
         id: "refonte-ameliorations",
         eyebrow: "02 / FAIRE ÉVOLUER",
         title: "Refonte & améliorations",
-        image: "/offres/madile-refont.png",
+        image: "/offres/madile-refont.webp",
         imageAlt: "Exemple d'une refonte en cours",
         imageCaption:
           "Madile Nails - site existant et proposition de refonte en cours.",
@@ -113,7 +113,7 @@ export const offerFamilies: OfferFamily[] = [
         id: "site-essentiel",
         eyebrow: "01 / L'ESSENTIEL",
         title: "Site Essentiel",
-        image: "/offres/site-essentiel.png",
+        image: "/offres/site-essentiel.webp",
         imageCaption:
           "Concept de site vitrine pour une activité d'aménagement paysager.",
         hook: "Un site vitrine ne doit pas seulement présenter votre activité. Il doit donner envie de vous choisir.",
@@ -157,7 +157,7 @@ export const offerFamilies: OfferFamily[] = [
         id: "site-signature",
         eyebrow: "02 / ALLER PLUS LOIN",
         title: "Site Signature",
-        image: "/offres/site-signature.png",
+        image: "/offres/site-signature.webp",
         imageAlt: "Concept de site signature",
         imageCaption:
           "	Concept de site intégrant une expérience 3D interactive et direction artistique personnalisée.",
@@ -215,7 +215,7 @@ export const offerFamilies: OfferFamily[] = [
         id: "e-commerce-sur-mesure",
         eyebrow: "02 / LIBERTÉ DE CONCEPTION",
         title: "E-commerce sur mesure",
-        image: "/projects/sigma2000-boutique.png",
+        image: "/projects/sigma2000-boutique.webp",
         imageAlt: "Réalisation d'un site de e-commerce personnalisé",
         imageCaption:
           "Sigma.2000 - aperçu d'une boutique e-commerce développée sur mesure.",
@@ -277,7 +277,7 @@ export const offerFamilies: OfferFamily[] = [
         id: "developpement-sur-mesure",
         eyebrow: "02 / DÉVELOPPEMENT",
         title: "Développement sur mesure",
-        image: "/projects/vizcab-contexte.png",
+        image: "/projects/vizcab-contexte.webp",
         imageAlt: "Exemple développement sur mesure",
         imageCaption:
           "Vizcab - aperçu d'une interface métier intégrée à Excel.",

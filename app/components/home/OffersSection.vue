@@ -18,7 +18,7 @@ const offers = [
     description:
       "Sites vitrines pensés pour présenter clairement votre activité et valoriser votre univers.",
     points: ["Site Essentiel", "Site Signature", "Sur-mesure"],
-    slug: "sites-vitrines",
+    slug: "sites-web",
     theme: "web",
     icon: "window",
   },
@@ -46,7 +46,7 @@ const offers = [
       "Maintenance",
       "Fonctionnalités sur mesure",
     ],
-    slug: "accompagnement-evolutions",
+    slug: "evolutions",
     theme: "lab",
     icon: "orbit",
   },
