@@ -114,6 +114,7 @@ export const offerFamilies: OfferFamily[] = [
         eyebrow: "01 / L'ESSENTIEL",
         title: "Site Essentiel",
         image: "/offres/site-essentiel.webp",
+        imageAlt: "Concept de site essentielle",
         imageCaption:
           "Concept de site vitrine pour une activité d'aménagement paysager.",
         hook: "Un site vitrine ne doit pas seulement présenter votre activité. Il doit donner envie de vous choisir.",
@@ -131,27 +132,7 @@ export const offerFamilies: OfferFamily[] = [
           "Mise en ligne",
         ],
         note: "Selon vos besoins, 1 à 2 options simples peuvent compléter le site : galerie, témoignages, FAQ, carte, prise de rendez-vous externe ou animations légères. Leur intégration est définie dans le devis.",
-      } /*
-      {
-        id: "site-signature",
-        eyebrow: "02 / ALLER PLUS LOIN",
-        title: "Site Signature",
-        hook: "Une expérience plus complète, construite autour de vos besoins réels.",
-        paragraphs: [
-          "Cette formule s'adresse aux sites qui nécessitent davantage d'interactions, d'intégrations ou de personnalisation.",
-          "Réservation, espace utilisateur, recherche avancée, carte, formulaires spécifiques, visualisation de données ou connexion à des services externes : nous choisissons les fonctionnalités utiles à votre activité.",
-          "Des animations avancées et des expériences 3D peuvent aussi enrichir le projet lorsque cela a du sens.",
-        ],
-        benefits: [
-          "4 à 5 pages ou plus",
-          "Responsive et SEO",
-          "Fonctionnalités avancées",
-          "Intégrations spécifiques",
-          "Interactions sur mesure",
-          "3D en option",
-        ],
-        note: "Le document d'offre prévoit 3 à 4 fonctionnalités avancées, définies sur devis selon leur complexité et le périmètre du projet.",
-      },*/,
+      },
 
       {
         id: "site-signature",
