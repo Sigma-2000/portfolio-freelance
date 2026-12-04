@@ -59,9 +59,12 @@ const pillars = [
             clarifier les messages et concevoir des expériences adaptées à leurs
             publics.
           </p>
-
           <NuxtLink to="/a-propos" class="about-section__story-link">
-            Découvrir mon parcours <span aria-hidden="true">↗</span>
+            <span>Découvrir mon parcours</span>
+
+            <span class="about-section__story-arrow" aria-hidden="true">
+              ↗
+            </span>
           </NuxtLink>
         </div>
       </div>

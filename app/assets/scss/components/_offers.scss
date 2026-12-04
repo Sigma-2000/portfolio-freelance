@@ -17,7 +17,7 @@
     margin: 0 0 16px;
 
     font-family: $font-sans;
-    font-size: 0.75rem;
+    font-size: 1rem;
     font-weight: $weight-semibold;
     letter-spacing: 0.15em;
     text-transform: uppercase;
@@ -649,6 +649,37 @@
     &.offer-card--lab:hover .offer-card__arrow {
       background: $color-coral;
       color: $color-white;
+    }
+  }
+
+  // MOBILE FIRST — réduire uniquement les illustrations Sites web et E-commerce.
+  // Le dessin garde ses dimensions internes : on réduit le conteneur entier,
+  // sans modifier les formes ni leurs animations au survol.
+  &--icon-window,
+  &--icon-bag {
+    .offer-card__visual {
+      width: 280px;
+      max-width: none;
+      left: 50%;
+      margin-left: -140px;
+      margin-bottom: -25px;
+      transform: scale(0.78);
+      transform-origin: center top;
+    }
+  }
+
+  // TABLETTE ET DESKTOP — retrouver exactement les dimensions de base.
+  @include respond-to("tablet") {
+    &--icon-window,
+    &--icon-bag {
+      .offer-card__visual {
+        width: 100%;
+        max-width: none;
+        left: auto;
+        margin-left: 0;
+        margin-bottom: 20px;
+        transform: none;
+      }
     }
   }
 

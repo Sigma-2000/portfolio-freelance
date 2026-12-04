@@ -160,7 +160,7 @@ export const offerFamilies: OfferFamily[] = [
         image: "/offres/site-signature.png",
         imageAlt: "Concept de site signature",
         imageCaption:
-          "	Concept de site avec expérience 3D interactive et direction artistique personnalisée.",
+          "	Concept de site intégrant une expérience 3D interactive et direction artistique personnalisée.",
         hook: "Un site à votre image, avec une expérience plus singulière et plus travaillée.",
         paragraphs: [
           "Cette formule s'adresse aux projets qui souhaitent aller plus loin dans leur identité visuelle, leur narration et leur expérience utilisateur. Le design, les animations et les interactions sont pensés pour créer un site mémorable sans sacrifier sa lisibilité.",
@@ -197,7 +197,7 @@ export const offerFamilies: OfferFamily[] = [
         image: "/offres/e-commerce-shopify.png",
         imageAlt: "Illustration e-commerce shopify",
         imageCaption: "Illustration d'une boutique Shopify personnalisée.",
-        hook: "Vendre en ligne avec une boutique personnalisée et facile à administrer.",
+        hook: "Vendre en ligne avec une boutique facile à administrer.",
         paragraphs: [
           "Je conçois des boutiques Shopify qui mettent en avant vos produits et offrent un parcours d'achat fluide sur ordinateur comme sur mobile.",
           "L'objectif est aussi de vous rendre autonome dans la gestion des produits, commandes, promotions et contenus après la mise en ligne.",
@@ -210,7 +210,6 @@ export const offerFamilies: OfferFamily[] = [
           "Administration",
           "Prise en main et accompagnement",
         ],
-        note: "Selon le projet : multilingue, intégrations externes, réservation, visualisation 3D ou expériences interactives.",
       },
       {
         id: "e-commerce-sur-mesure",
@@ -233,7 +232,6 @@ export const offerFamilies: OfferFamily[] = [
           "Emails transactionnels",
           "Intégrations et fonctionnalités avancées",
         ],
-        note: "Le périmètre technique, la sécurité, l'hébergement et les fonctionnalités sont définis ensemble selon les besoins.",
       },
     ],
     relatedProject: {
@@ -260,9 +258,9 @@ export const offerFamilies: OfferFamily[] = [
         title: "3D, photogrammétrie & expériences immersives",
         hook: "Donner du volume aux objets, aux œuvres et aux histoires que vous souhaitez partager.",
         paragraphs: [
-          "La 3D interactive peut permettre d'explorer un produit sous tous ses angles, de mettre en scène une œuvre ou de présenter une collection autrement.",
-          "La photogrammétrie permet de numériser des objets et des espaces réels pour en proposer une représentation 3D sur le web : une piste intéressante pour les artistes, artisans, musées et acteurs du patrimoine.",
-          "Animations au scroll, scènes manipulables et catalogues virtuels sont envisagés au service du contenu et des usages.",
+          "La 3D interactive offre une autre manière de présenter votre univers : explorer un produit sous tous ses angles, mettre en scène une œuvre ou donner vie à une collection. Une expérience singulière, qui peut devenir un véritable élément différenciant pour votre site.",
+          "La photogrammétrie permet de numériser des objets et des espaces réels pour les rendre explorables en 3D sur le web. Une approche particulièrement intéressante pour les artistes, artisans, musées et acteurs du patrimoine, qui souhaitent valoriser leur savoir-faire ou leurs collections autrement.",
+          "Animations au scroll, scènes interactives ou catalogues virtuels : chaque expérience est imaginée pour enrichir votre contenu, éveiller la curiosité et laisser une impression durable.",
         ],
         benefits: [
           "Modélisation et intégration 3D",
@@ -285,7 +283,7 @@ export const offerFamilies: OfferFamily[] = [
           "Vizcab - aperçu d'une interface métier intégrée à Excel.",
         hook: "Votre activité a ses propres besoins. Votre site peut s'y adapter.",
         paragraphs: [
-          "Je développe des fonctionnalités spécifiques : multilingue, réservation, comptes utilisateurs, administration, recherche et filtres, cartes interactives, formulaires personnalisés, accessibilité ou connexion à des API.",
+          "Je développe des fonctionnalités spécifiques : multilingue, réservation, comptes utilisateurs, espace administrateur, recherche et filtres, cartes interactives, formulaires personnalisés, accessibilité ou connexion à des API.",
           "Je peux également réaliser des interfaces métier et des outils de visualisation de données, de la réflexion jusqu'à la mise en production.",
         ],
         benefits: [

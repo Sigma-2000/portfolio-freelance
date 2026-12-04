@@ -23,7 +23,7 @@
     margin: 0 0 24px;
 
     font-family: $font-sans;
-    font-size: 0.75rem;
+    font-size: 1rem;
     font-weight: $weight-semibold;
     line-height: 1.4;
     letter-spacing: 0.15em;
@@ -76,6 +76,7 @@
   &__hero-grid {
     display: grid;
     gap: 32px;
+    align-items: center;
   }
 
   &__hero-heading {
@@ -84,10 +85,10 @@
 
   &__title {
     max-width: 1000px;
-    margin: 0;
+    margin-bottom: 10px;
 
     font-family: $font-serif;
-    font-size: 3rem;
+    font-size: 2.5rem;
     font-weight: $weight-regular;
     line-height: 1.05;
     letter-spacing: -0.04em;
@@ -361,7 +362,7 @@
     }
 
     &__title {
-      font-size: 4rem;
+      font-size: 3.6rem;
     }
 
     &__section-title,
@@ -408,7 +409,7 @@
     }
 
     &__title {
-      font-size: 5rem;
+      font-size: 3.6rem;
     }
 
     &__hero-copy {
@@ -470,7 +471,7 @@
 
   @include respond-to("large-desktop") {
     &__title {
-      font-size: 5.5rem;
+      font-size: 4.45rem;
     }
 
     &__hero-grid,

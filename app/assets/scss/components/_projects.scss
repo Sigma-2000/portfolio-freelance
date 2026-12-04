@@ -24,7 +24,7 @@
     margin: 0 0 16px;
 
     font-family: $font-sans;
-    font-size: 0.75rem;
+    font-size: 1rem;
     font-weight: $weight-semibold;
     letter-spacing: 0.15em;
     text-transform: uppercase;
@@ -127,42 +127,47 @@
 // ========================================
 
 .project-card {
-  min-width: 0;
+  //min-width: 0;
 
-  // Image du projet
   &__visual {
     position: relative;
-    overflow: hidden;
+    display: grid;
+    place-items: center;
 
     aspect-ratio: 4 / 3;
-    border-radius: 12px;
+    overflow: hidden;
 
-    padding: 24px;
+    padding: 6px;
+    border-radius: 12px;
 
     background: $color-grey-light;
   }
 
   &__image {
     display: block;
+
     width: 100%;
     height: 100%;
+    min-height: 0;
 
     object-fit: contain;
+    object-position: center;
+
     border-radius: 8px;
+
     transition: transform 600ms ease;
   }
-
   // Numéro dans l'angle
   &__index {
     position: absolute;
-    top: 16px;
-    left: 16px;
+    top: 4px;
+    left: 4px;
 
     display: grid;
     place-items: center;
 
-    width: 42px;
-    height: 42px;
+    width: 22px;
+    height: 22px;
 
     border-radius: 50%;
     background: $color-ivory;
@@ -335,11 +340,25 @@
       background: $color-coral;
     }
   }
-
+  @include respond-to("tablet") {
+    &__index {
+      top: 16px;
+      left: 16px;
+      width: 42px;
+      height: 42px;
+    }
+    &__visual {
+      padding: 12px;
+    }
+  }
   // DESKTOP
   @include respond-to("desktop") {
     &__title {
       font-size: 2rem;
+    }
+    &__index {
+      top: 6px;
+      left: 6px;
     }
   }
 }

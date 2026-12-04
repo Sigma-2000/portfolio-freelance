@@ -36,7 +36,7 @@ const projects = [
   >
     <div class="projects-section__heading">
       <div>
-        <p class="projects-section__eyebrow">01 / PROJETS SÉLECTIONNÉS</p>
+        <p class="projects-section__eyebrow">01 / PROJETS RÉALISÉS</p>
 
         <h2 id="projects-title" class="projects-section__title">
           Des projets qui prennent

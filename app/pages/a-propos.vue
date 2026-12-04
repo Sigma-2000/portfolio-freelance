@@ -10,19 +10,19 @@ const experiences = [
     number: "01",
     title: "Communication, vente & culture",
     description:
-      "Des expériences au contact des publics, qui m'ont appris à écouter, comprendre les besoins et adapter les messages.",
+      "Des expériences au contact des publics, qui m'ont appris à écouter, comprendre les besoins et construire une communication plus juste..",
   },
   {
     number: "02",
     title: "Développement web & Vizcab",
     description:
-      "Conception d'interfaces, développement front-end et collaboration avec les équipes techniques et produit.",
+      "Concevoir des interfaces, collaborer avec les équipes produit et développer des solutions utiles.",
   },
   {
     number: "03",
     title: "Développement web freelance",
     description:
-      "Une approche globale, du design au développement et à la mise en ligne, au service de projets singuliers.",
+      "Relier design, contenu et technique pour créer des sites cohérents, durables et sur mesure.",
   },
 ];
 
@@ -37,19 +37,18 @@ const approach = [
     number: "02",
     title: "Concevoir",
     description:
-      "Définir une direction visuelle, une structure et des parcours adaptés à votre identité.",
+      "Définir une structure, une direction visuelle et une expérience claire.",
   },
   {
     number: "03",
     title: "Développer",
-    description:
-      "Construire des interfaces soignées et les fonctionnalités nécessaires, du front-end au back-end selon le projet.",
+    description: "Construire un site fiable, fluide et adapté à vos usages.",
   },
   {
     number: "04",
     title: "Déployer & faire évoluer",
     description:
-      "Mettre le projet en ligne, vérifier son fonctionnement et prévoir les améliorations futures.",
+      "Mettre en ligne, ajuster, améliorer et faire vivre le site dans le temps.",
   },
 ];
 </script>
@@ -65,30 +64,35 @@ const approach = [
         </NuxtLink>
 
         <p class="about-page__eyebrow">À PROPOS / MON PARCOURS</p>
-
+        <h1 class="about-page__title">
+          L’écoute comme point de départ, la <em>créativité</em> comme moteur.
+        </h1>
         <div class="about-page__hero-grid">
           <div class="about-page__hero-heading">
-            <h1 class="about-page__title">
-              L’écoute comme point de départ, la <em>créativité</em> comme
-              moteur.
-            </h1>
+            <img
+              src="/AG.png"
+              class="about-page__image"
+              alt="portrait Amélie Guyot "
+              loading="lazy"
+              width="1200"
+              height="900"
+            />
           </div>
 
           <div class="about-page__hero-copy">
             <p class="about-page__lead">
-              Plus qu’un site web, je vous propose un accompagnement pensé
-              autour de votre activité, de vos objectifs et de vos ambitions.
+              Mon travail consiste à transformer une activité, une intention ou
+              un univers en une présence en ligne claire, sensible et solide.
             </p>
 
             <p>
-              Comprendre vos besoins, accompagner vos choix et construire une
-              réponse adaptée est au cœur de ma manière de travailler. À
-              l’écoute et impliquée dans chaque projet, je cherche à aller
-              au-delà de la simple création d’un site web : l’objectif est de
-              vous accompagner dans votre réussite professionnelle, de renforcer
-              votre présence en ligne et de concevoir un outil capable de
-              valoriser votre activité, favoriser votre visibilité et soutenir
-              son développement.
+              Mon approche part toujours de l’écoute : comprendre votre
+              activité, votre manière de travailler, ce que vous souhaitez
+              transmettre et les usages de vos futurs visiteurs. Ensuite, je
+              traduis tout cela en une direction visuelle, une structure claire
+              et un site techniquement fiable. L’idée n’est pas seulement de
+              “faire un site”, mais de construire un outil cohérent avec votre
+              identité et réellement utile à votre développement.
             </p>
           </div>
         </div>
@@ -113,21 +117,20 @@ const approach = [
 
           <div class="about-page__section-body">
             <p>
-              Développeuse web freelance au parcours atypique, j’ai évolué dans
-              plusieurs univers, notamment la communication, la vente et la
-              médiation culturelle, avant de me spécialiser dans le numérique.
-              Ces expériences m’ont permis de développer une grande capacité
-              d’adaptation, un véritable goût pour le challenge et une forte
-              rigueur, tout en gardant une attention particulière portée aux
-              attentes, aux usages et aux publics.
+              Mon parcours ne s’est pas construit en ligne droite, et c’est
+              aujourd’hui l’une de mes forces. J’ai d’abord évolué dans la
+              communication, la vente et la médiation culturelle, des univers
+              qui m’ont appris à écouter, comprendre les besoins, adapter les
+              messages et porter une attention particulière aux publics.
             </p>
 
             <p>
-              J’ai ensuite construit mon parcours dans le développement web,
-              notamment chez Vizcab, où j’ai mené avec une grande autonomie la
-              conception et le développement d’un produit de bout en bout : du
-              maquettage à l’expérience utilisateur, puis au développement, en
-              lien étroit avec les équipes techniques, jusqu’à son déploiement.
+              Je me suis ensuite tournée vers le développement web, notamment
+              chez Vizcab, où j’ai participé à la conception et au développement
+              d’interfaces, en faisant le lien entre expérience utilisateur,
+              enjeux produit et contraintes techniques. Aujourd’hui, en tant que
+              développeuse web freelance, je m’appuie sur l’ensemble de ces
+              expériences pour aborder chaque projet dans sa globalité.
             </p>
 
             <NuxtLink to="/projets/vizcab" class="about-page__text-link">
@@ -174,13 +177,12 @@ const approach = [
 
           <div class="about-page__section-body">
             <p>
-              Aujourd’hui, j’utilise cette double sensibilité, créative et
-              technique pour accompagner des projets web qui ont besoin d’être à
-              la fois clairs, singuliers et bien construits. Site vitrine,
-              e-commerce, refonte ou expérience plus interactive : je mets cette
-              vision globale au service de solutions sur mesure, avec une
-              attention particulière portée à votre identité, à l’expérience de
-              vos utilisateurs et à la qualité technique.
+              J’utilise cette double sensibilité, créative et technique, pour
+              concevoir des projets web à la fois clairs, singuliers et bien
+              construits. Site vitrine, e-commerce, refonte ou expérience plus
+              interactive : j’accorde une attention particulière à votre
+              identité, à l’expérience de vos utilisateurs et à la qualité
+              technique.
             </p>
           </div>
         </div>

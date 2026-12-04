@@ -124,7 +124,7 @@ const otherFamilies = computed(() =>
           class="offer-detail__related-link"
           :to="family.relatedProject.to"
         >
-          Voir l’étude de cas <span aria-hidden="true">↗</span>
+          Voir le projet associé <span aria-hidden="true">↗</span>
         </NuxtLink>
       </aside>
     </div>

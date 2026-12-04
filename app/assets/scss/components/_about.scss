@@ -10,14 +10,19 @@
 
   &__inner {
     padding: 56px var(--page-padding) 80px;
+    min-width: 0;
   }
 
+  // ========================================
   // EN-TÊTE
+  // ========================================
 
   &__heading {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 20px;
+
+    min-width: 0;
     margin-bottom: 32px;
   }
 
@@ -25,7 +30,7 @@
     margin: 0;
 
     font-family: $font-sans;
-    font-size: 0.75rem;
+    font-size: 1rem;
     font-weight: $weight-semibold;
     line-height: 1.4;
     letter-spacing: 0.15em;
@@ -36,15 +41,20 @@
 
   &__title {
     max-width: 850px;
+    min-width: 0;
     margin: 0;
 
     font-family: $font-serif;
-    font-size: 2.2rem;
+    font-size: 2rem;
     font-weight: $weight-regular;
-    line-height: 1;
+    line-height: 1.05;
     letter-spacing: -0.04em;
 
     color: $color-black;
+
+    // Sécurité pour les mots longs sur petit mobile
+    overflow-wrap: break-word;
+    hyphens: auto;
 
     em {
       color: $color-coral;
@@ -55,6 +65,7 @@
 
   &__intro {
     max-width: 720px;
+    min-width: 0;
     margin: 0;
 
     font-family: $font-sans;
@@ -64,7 +75,9 @@
     color: $color-grey-dark;
   }
 
+  // ========================================
   // TROIS DOMAINES D'INTERVENTION
+  // ========================================
 
   &__grid {
     display: grid;
@@ -72,7 +85,10 @@
     gap: 16px;
   }
 
+  // ========================================
   // PARCOURS PERSONNEL
+  // ========================================
+
   &__story {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -93,10 +109,11 @@
     margin: 0 0 16px;
 
     font-family: $font-sans;
-    font-size: 0.75rem;
+    font-size: 0.9rem;
     font-weight: $weight-semibold;
     letter-spacing: 0.15em;
     text-transform: uppercase;
+
     color: $color-coral;
   }
 
@@ -109,6 +126,7 @@
     font-weight: $weight-regular;
     line-height: 1.1;
     letter-spacing: -0.03em;
+
     color: $color-black;
 
     em {
@@ -130,32 +148,74 @@
     font-family: $font-sans;
     font-size: 0.95rem;
     line-height: 1.65;
+
     color: $color-grey-dark;
   }
+
+  // Lien vers le parcours
   &__story-link {
     display: inline-flex;
     align-items: center;
     gap: 12px;
 
+    flex-shrink: 0;
+
     font-family: $font-sans;
     font-size: 0.875rem;
     font-weight: $weight-semibold;
-    text-decoration: none;
+
     color: $color-black;
+    text-decoration: none;
 
-    transition: color $transition-fast;
-
-    span {
-      font-size: 1.125rem;
+    &:hover,
+    &:focus-visible {
+      color: $color-coral;
     }
 
     &:focus-visible {
       outline: 2px solid $color-coral;
-      outline-offset: 4px;
+      outline-offset: 5px;
+    }
+
+    &:focus-visible .about-section__story-arrow {
+      background: $color-coral;
     }
   }
 
+  // Petit cercle noir avec une flèche
+  &__story-arrow {
+    display: grid;
+    place-items: center;
+
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: $color-black;
+    color: $color-white;
+
+    font-size: 1.125rem;
+
+    transition:
+      transform $transition-default,
+      background $transition-default;
+  }
+
+  // ========================================
+  // MOBILE LARGE — 375px
+  // ========================================
+
+  @media (min-width: 375px) {
+    &__title {
+      font-size: 2.2rem;
+    }
+  }
+
+  // ========================================
   // TABLETTE — 768px
+  // ========================================
 
   @include respond-to("tablet") {
     &__inner {
@@ -172,7 +232,9 @@
     }
   }
 
+  // ========================================
   // DESKTOP — 1024px
+  // ========================================
 
   @include respond-to("desktop") {
     &__inner {
@@ -180,6 +242,9 @@
       padding-bottom: 112px;
     }
 
+    // On conserve l'organisation d'origine :
+    // eyebrow au-dessus, titre à gauche,
+    // introduction à droite.
     &__heading {
       grid-template-columns:
         minmax(0, 1.5fr)
@@ -214,10 +279,13 @@
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 24px;
     }
-    &__story {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: 40px;
 
+    &__story {
+      grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1fr);
+
+      gap: 40px;
       margin-top: 48px;
       padding-top: 40px;
     }
@@ -227,8 +295,9 @@
     }
   }
 
+  // ========================================
   // GRAND DESKTOP — 1440px
-  // Le titre reste à 3.5rem, comme les autres sections.
+  // ========================================
 
   @include respond-to("large-desktop") {
     &__heading {
@@ -236,11 +305,14 @@
     }
   }
 
+  // ========================================
   // INTERACTIONS
+  // ========================================
 
   @media (hover: hover) and (pointer: fine) {
-    &__story-link:hover {
-      color: $color-coral;
+    &__story-link:hover .about-section__story-arrow {
+      transform: rotate(45deg);
+      background: $color-coral;
     }
   }
 }
@@ -285,7 +357,12 @@
 // ========================================
 
 @media (prefers-reduced-motion: reduce) {
-  .about-section__story-link {
+  .about-section__story-link,
+  .about-section__story-arrow {
     transition: none;
+  }
+
+  .about-section__story-link:hover .about-section__story-arrow {
+    transform: none;
   }
 }

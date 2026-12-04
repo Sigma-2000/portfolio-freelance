@@ -17,7 +17,7 @@ const props = defineProps<{
         </NuxtLink>
 
         <div class="case-study__eyebrow-row">
-          <p class="case-study__eyebrow">{{ project.number }} / ÉTUDE DE CAS</p>
+          <!--<p class="case-study__eyebrow">{{ project.number }} / ÉTUDE DE CAS</p>-->
           <p class="case-study__category">{{ project.category }}</p>
         </div>
 

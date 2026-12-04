@@ -153,10 +153,6 @@
   // SOMMAIRE DES PRESTATIONS
   // ========================================
 
-  &__content {
-    padding-bottom: 72px;
-  }
-
   &__contents {
     padding: 24px 0 44px;
     border-top: 1px solid rgba(17, 17, 17, 0.16);
@@ -223,46 +219,10 @@
   // ========================================
   // IMAGE ASSOCIÉE À UNE PRESTATION
   // ========================================
-  /*
+
   &__service-figure {
     width: 100%;
-    max-width: 420px;
-    margin: 28px 0 0;
-
-    // Pas de border-radius : rendu éditorial.
-    overflow: hidden;
-
-    img {
-      display: block;
-      width: 100%;
-      height: auto;
-      max-height: 240px;
-      object-fit: contain;
-      object-position: left top;
-    }
-  }*/
-  /*
-  &__service-figure {
-    width: 100%;
-    max-width: 420px;
-    margin: 28px 0 0;
-    padding: 18px;
-    background: #f1e9e4;
-   
-    overflow: hidden;
-
-    img {
-      display: block;
-      width: 100%;
-      height: auto;
-      max-height: 240px;
-      object-fit: contain;
-      object-position: center;
-    }
-  }*/
-  &__service-figure {
-    width: 100%;
-    max-width: 420px;
+    //max-width: 420px;
     margin: 28px 0 0;
 
     img {
@@ -270,7 +230,7 @@
       width: 100%;
       height: auto;
       max-height: 240px;
-      padding: 18px;
+      padding: 12px;
       object-fit: contain;
       object-position: center;
       background: #f1e9e4;
@@ -285,6 +245,8 @@
     font-weight: $weight-regular;
     line-height: 1.5;
     color: $color-grey-dark;
+    display: flex;
+    justify-content: center;
   }
 
   // ========================================
@@ -533,10 +495,6 @@
       font-size: 3.5rem;
     }
 
-    &__content {
-      padding-bottom: 96px;
-    }
-
     &__contents {
       display: flex;
       align-items: baseline;
@@ -582,11 +540,12 @@
     // Image plus grande, sans dépasser
     // la largeur disponible dans la colonne.
     &__service-figure {
-      max-width: 500px;
+      max-width: 600px;
       margin-top: 32px;
 
       img {
-        max-height: 280px;
+        //max-height: 280px;
+        max-height: 350px;
       }
     }
 

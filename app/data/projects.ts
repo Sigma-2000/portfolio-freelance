@@ -40,8 +40,12 @@ export const projects: PortfolioProject[] = [
     number: "01",
     name: "Sigma.2000",
     category: "Portfolio artistique · Boutique e-commerce",
-    headline: "Quand une pratique artistique devient",
-    headlineAccent: "une expérience digitale.",
+    headline: " Au-delà de la boutique, une immersion dans undans un",
+    headlineAccent: " univers artistique.",
+    //headline: "Un univers artistique,",
+    //headline: "Quand une pratique artistique devient",
+    //headlineAccent: " une nouvelle dimension digitale.",
+    //headlineAccent: "une expérience digitale.",
     introduction:
       "Sigma.2000 réunit mon univers d’artiste pluridisciplinaire, une galerie et une boutique en ligne dédiée aux œuvres originales et aux tirages d’art. J’ai conçu et développé cette plateforme sur mesure, des premières maquettes jusqu’à sa mise en ligne et ses évolutions.",
     cover: "/projects/sigma2000.png",
@@ -172,15 +176,19 @@ export const projects: PortfolioProject[] = [
           "J’ai participé aux maquettes et aux choix UI/UX avec le designer et l’équipe métier. Nous avons travaillé sur la hiérarchie de l’information, les états de l’interface et la fluidité des interactions.",
         ],
         image: "/projects/vizcab-recherche.png",
-        imageAlt:
-          "Captures des fonctions de recherche de données et d’analyse dans Vizcab",
-        imageCaption: "Recherche, sélection et restitution de données métier.",
+        imageAlt: "Captures de l'interface du plugin",
+        imageCaption: "Des parcours structurés pour faciliter la prise en main",
         tone: "soft",
       },
       {
         id: "developpement",
         eyebrow: "03 / FRONT-END & INTÉGRATIONS",
         title: "Une application Vue.js connectée à Excel et aux API.",
+        image: "/projects/vizcab-contexte.png",
+        imageAlt:
+          "Captures des fonctions de recherche de données et d’analyse dans Vizcab",
+        imageCaption: "Recherche, sélection et restitution de données métier.",
+
         paragraphs: [
           "J’ai pris en charge le développement front-end de l’extension en Vue.js : écrans de recherche, formulaires, paramètres, navigation et gestion des états de chargement ou d’erreur. L’application prend aussi en charge plusieurs langues.",
           "En lien avec l’ingénieur back-end, j’ai intégré les API pour transmettre les données nécessaires aux traitements et afficher les résultats renvoyés par le serveur. J’ai également travaillé sur les échanges de données avec Excel, dont les parcours d’import et d’export.",
