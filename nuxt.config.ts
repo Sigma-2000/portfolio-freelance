@@ -3,7 +3,7 @@
 export default defineNuxtConfig({
   compatibilityDate: "2025-07-15",
 
-  modules: ["@tresjs/nuxt"],
+  modules: ["@tresjs/nuxt", "@nuxtjs/sitemap"],
 
   devtools: {
     enabled: true,
@@ -37,5 +37,19 @@ export default defineNuxtConfig({
         },
       ],
     },
+  },
+  site: {
+    url: "https://amelieguyot.com",
+    name: "Amélie Guyot",
+  },
+  sitemap: {
+    urls: [
+      "/offres/strategie",
+      "/offres/sites-web",
+      "/offres/boutiques-e-commerce",
+      "/offres/evolutions",
+      "/projets/sigma-2000",
+      "/projets/vizcab",
+    ],
   },
 });
