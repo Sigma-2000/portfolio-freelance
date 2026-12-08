@@ -6,13 +6,12 @@
       <p v-if="loading" class="barriere-3d__status">
         Chargement de la barrière 3D…
       </p>
-
-      <p v-if="error" class="barriere-3d__status">
-        Impossible de charger grilles-web.glb.
+      <p v-else-if="error" class="barriere-3d__status">
+        Impossible de charger /3d/grilles-web2.glb.
       </p>
 
       <p class="barriere-3d__caption">
-        Une matière réelle, un monde numérique.
+        Survole la barrière pour révéler les particules.
       </p>
     </div>
   </section>
@@ -26,9 +25,18 @@ import { MeshSurfaceSampler } from "three/addons/math/MeshSurfaceSampler.js";
 
 const sectionEl = ref<HTMLElement | null>(null);
 const canvasEl = ref<HTMLElement | null>(null);
-
 const loading = ref(true);
 const error = ref(false);
+
+// Réglages visuels à ajuster si nécessaire.
+// Le scan semble exporté en Z-up : -90° autour de X le remet debout.
+const MODEL_TILT_X = -Math.PI / 2;
+const MODEL_YAW = 0; // Si on voit le dos, essayer Math.PI.
+//const HOVER_RADIUS = 0.38; // Rayon visible de la transformation.
+const HOVER_RADIUS = 0.7;
+//const PARTICLE_COUNT = 16000;
+const PARTICLE_COUNT = 70000;
+const CAMERA_HEIGHT = 2.5; // Vue légèrement plongeante. Essayer 0.8 à 1.6.
 
 let destroy = () => {};
 
@@ -38,54 +46,71 @@ onMounted(() => {
   if (!section || !container) return;
 
   const scene = new THREE.Scene();
-
   const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
-
   const renderer = new THREE.WebGLRenderer({
     antialias: true,
     alpha: true,
+    powerPreference: "high-performance",
   });
 
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   container.appendChild(renderer.domElement);
 
-  // Éclairage du modèle photogrammétrique.
-  scene.add(new THREE.AmbientLight(0xffffff, 2));
+  scene.add(new THREE.AmbientLight(0xffffff, 1.8));
+  const sun = new THREE.DirectionalLight(0xffffff, 1.8);
+  sun.position.set(3, 5, 6);
+  scene.add(sun);
 
-  const sunlight = new THREE.DirectionalLight(0xffffff, 2);
-  sunlight.position.set(3, 5, 5);
-  scene.add(sunlight);
+  // pivot : légère rotation au scroll
+  // oriented : correction des axes du scan Metashape
+  const pivot = new THREE.Group();
+  const oriented = new THREE.Group();
+  oriented.rotation.x = MODEL_TILT_X;
+  oriented.rotation.y = MODEL_YAW;
+  pivot.add(oriented);
+  scene.add(pivot);
 
-  // Groupe partagé par le modèle et les particules.
-  const sceneGroup = new THREE.Group();
-  scene.add(sceneGroup);
+  const raycaster = new THREE.Raycaster();
+  const mouse = new THREE.Vector2();
+  const hoverTarget = new THREE.Vector3();
+  const hoverCurrent = new THREE.Vector3();
+  const temp = new THREE.Vector3();
+  const localHover = new THREE.Vector3();
 
-  let model: THREE.Group | null = null;
-  let points: THREE.Points | null = null;
+  const hoverUniforms = {
+    center: { value: hoverCurrent },
+    radius: { value: HOVER_RADIUS },
+    strength: { value: 0 },
+  };
 
-  let initialPositions: Float32Array | null = null;
-  let directions: Float32Array | null = null;
+  let desiredHover = 0;
+  let hoverStrength = 0;
+  let loadedModel: THREE.Group | null = null;
+  let particles: THREE.Points<
+    THREE.BufferGeometry,
+    THREE.PointsMaterial
+  > | null = null;
+  let samplePositions: Float32Array | null = null;
+  let sampleDirections: Float32Array | null = null;
+  let loadedMeshes: THREE.Mesh[] = [];
+  let disposed = false;
+  let rafId = 0;
+  let scale = 1;
 
-  const modelMaterials: THREE.Material[] = [];
-  const originalGeometries = new Set<THREE.BufferGeometry>();
-  const originalMaterials = new Set<THREE.Material>();
-
-  const reducedMotion = window.matchMedia(
+  const clonedMaterials = new Set<THREE.Material>();
+  const sourceMaterials = new Set<THREE.Material>();
+  const sourceGeometries = new Set<THREE.BufferGeometry>();
+  const sourceTextures = new Set<THREE.Texture>();
+  const prefersReducedMotion = window.matchMedia(
     "(prefers-reduced-motion: reduce)",
   ).matches;
 
-  let disposed = false;
-  let animationId = 0;
+  const clamp = (v: number) => Math.max(0, Math.min(1, v));
 
-  const clamp = (value: number) => Math.min(1, Math.max(0, value));
-
-  function getScrollProgress() {
-    if (reducedMotion) return 0;
-
+  function scrollProgress() {
     const rect = section.getBoundingClientRect();
     const distance = Math.max(section.offsetHeight - window.innerHeight, 1);
-
     return clamp(-rect.top / distance);
   }
 
@@ -97,247 +122,397 @@ onMounted(() => {
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
 
-    // Cadrage adapté aux différents écrans.
-    const verticalFov = THREE.MathUtils.degToRad(camera.fov);
-    const horizontalFov =
-      2 * Math.atan(Math.tan(verticalFov / 2) * camera.aspect);
+    // La barrière mesure au plus 3 unités une fois normalisée.
+    const fovY = THREE.MathUtils.degToRad(camera.fov);
+    const fovX = 2 * Math.atan(Math.tan(fovY / 2) * camera.aspect);
+    const forWidth = 3.6 / (2 * Math.tan(fovX / 2));
+    const forHeight = 2.5 / (2 * Math.tan(fovY / 2));
 
-    const distanceForWidth = 3.3 / (2 * Math.tan(horizontalFov / 2));
-    const distanceForHeight = 2.5 / (2 * Math.tan(verticalFov / 2));
-
-    camera.position.set(
-      0,
-      0.15,
-      Math.max(distanceForWidth, distanceForHeight) * 1.4,
-    );
+    //camera.position.set(0, CAMERA_HEIGHT, Math.max(forWidth, forHeight) * 1.2);
+    camera.position.set(0, CAMERA_HEIGHT, Math.max(forWidth, forHeight) * 0.7);
     camera.lookAt(0, 0, 0);
-
     renderer.setSize(width, height);
   }
 
+  // Modifie uniquement le rendu des pixels proches du curseur.
+  // La texture et tout le reste du maillage sont conservés.
+  function makeHoverMaterial(original: THREE.Material): THREE.Material {
+    const material = original.clone();
+    material.side = THREE.DoubleSide;
+    material.onBeforeCompile = (shader) => {
+      shader.uniforms.uHoverCenter = hoverUniforms.center;
+      shader.uniforms.uHoverRadius = hoverUniforms.radius;
+      shader.uniforms.uHoverStrength = hoverUniforms.strength;
+
+      shader.vertexShader = shader.vertexShader.replace(
+        "#include <common>",
+        `#include <common>
+         varying vec3 vHoverWorldPosition;`,
+      );
+      shader.vertexShader = shader.vertexShader.replace(
+        "#include <worldpos_vertex>",
+        `#include <worldpos_vertex>
+         vHoverWorldPosition = (modelMatrix * vec4(transformed, 1.0)).xyz;`,
+      );
+
+      shader.fragmentShader = shader.fragmentShader.replace(
+        "#include <common>",
+        `#include <common>
+         varying vec3 vHoverWorldPosition;
+         uniform vec3 uHoverCenter;
+         uniform float uHoverRadius;
+         uniform float uHoverStrength;`,
+      );
+      shader.fragmentShader = shader.fragmentShader.replace(
+        "#include <clipping_planes_fragment>",
+        `#include <clipping_planes_fragment>
+         if (uHoverStrength > 0.001) {
+           float dist = distance(vHoverWorldPosition, uHoverCenter);
+           float radius = uHoverRadius * uHoverStrength;
+           float cut = 1.0 - smoothstep(radius - 0.09, radius + 0.09, dist);
+           float noise = fract(sin(dot(gl_FragCoord.xy,
+                             vec2(12.9898, 78.233))) * 43758.5453);
+           if (noise < cut) discard;
+         }`,
+      );
+    };
+    material.customProgramCacheKey = () => "barriere-hover-hole-v1";
+    clonedMaterials.add(material);
+    return material;
+  }
+
+  function collectTextures(material: THREE.Material) {
+    // Permet de libérer les textures chargées par GLTFLoader au démontage.
+    for (const value of Object.values(material)) {
+      if (value instanceof THREE.Texture) sourceTextures.add(value);
+    }
+  }
+
   const loader = new GLTFLoader();
-
   loader.load(
-    "/3d/grilles-web.glb",
-
+    "/3d/grilles-web2.glb",
     (gltf) => {
       if (disposed) return;
 
-      model = gltf.scene;
-      sceneGroup.add(model);
+      loadedModel = gltf.scene;
+      oriented.add(loadedModel);
 
-      // Centrer le modèle et normaliser sa taille.
-      const bounds = new THREE.Box3().setFromObject(model);
+      // Correction de l'axe avant de mesurer et centrer le scan.
+      oriented.updateMatrixWorld(true);
+      const bounds = new THREE.Box3().setFromObject(oriented);
       const center = bounds.getCenter(new THREE.Vector3());
       const size = bounds.getSize(new THREE.Vector3());
-      const largest = Math.max(size.x, size.y, size.z);
+      const maxSize = Math.max(size.x, size.y, size.z);
+      oriented.position.sub(center);
+      scale = maxSize > 0 ? 3 / maxSize : 1;
+      pivot.scale.setScalar(scale);
+      scene.updateMatrixWorld(true);
 
-      model.position.sub(center);
-
-      if (largest > 0) {
-        sceneGroup.scale.setScalar(3 / largest);
-      }
-
-      sceneGroup.updateMatrixWorld(true);
-
-      // Collecter les maillages et leurs matériaux.
-      const meshes: THREE.Mesh[] = [];
-
-      model.traverse((object) => {
+      loadedMeshes = [];
+      loadedModel.traverse((object) => {
         if (!(object instanceof THREE.Mesh)) return;
+        if (!object.geometry.getAttribute("position")) return;
+        loadedMeshes.push(object);
+        sourceGeometries.add(object.geometry);
 
-        if (!object.geometry.attributes.position) return;
-
-        meshes.push(object);
-        originalGeometries.add(object.geometry);
-
-        const materials = Array.isArray(object.material)
+        const originals = Array.isArray(object.material)
           ? object.material
           : [object.material];
 
-        const copies = materials.map((material) => {
-          originalMaterials.add(material);
-
-          const copy = material.clone();
-          copy.transparent = true;
-          copy.depthWrite = false;
-          modelMaterials.push(copy);
-
-          return copy;
+        const replacements = originals.map((original) => {
+          sourceMaterials.add(original);
+          collectTextures(original);
+          return makeHoverMaterial(original);
         });
 
-        object.material = Array.isArray(object.material) ? copies : copies[0];
+        object.material = Array.isArray(object.material)
+          ? replacements
+          : replacements[0];
       });
 
-      // Créer des particules sur les vraies surfaces.
-      const particleCount = 5000;
-      const initial = new Float32Array(particleCount * 3);
-      const positions = new Float32Array(particleCount * 3);
-      const motion = new Float32Array(particleCount * 3);
-
-      const samplers = meshes.map((mesh) =>
-        new MeshSurfaceSampler(mesh).build(),
-      );
-
-      const weights = meshes.map((mesh) => {
-        const geometry = mesh.geometry;
-        const index = geometry.getIndex();
-
-        return index ? index.count / 3 : geometry.attributes.position.count / 3;
+      // Surface -> particules. Aucune nécessité d'exporter le nuage Metashape.
+      const meshes = loadedMeshes.filter((mesh) => {
+        const index = mesh.geometry.getIndex();
+        const position = mesh.geometry.getAttribute("position");
+        return (index ? index.count : position.count) >= 3;
       });
 
-      const totalWeight = weights.reduce((sum, weight) => sum + weight, 0);
+      if (meshes.length) {
+        const samplers = meshes.map((mesh) =>
+          new MeshSurfaceSampler(mesh).build(),
+        );
+        const weights = meshes.map((mesh) => {
+          const index = mesh.geometry.getIndex();
+          return index
+            ? index.count / 3
+            : mesh.geometry.getAttribute("position").count / 3;
+        });
+        const total = weights.reduce((sum, n) => sum + n, 0);
 
-      const point = new THREE.Vector3();
+        const initial = new Float32Array(PARTICLE_COUNT * 3);
+        const positions = new Float32Array(PARTICLE_COUNT * 3);
+        const directions = new Float32Array(PARTICLE_COUNT * 3);
+        const colors = new Float32Array(PARTICLE_COUNT * 3);
+        const sample = new THREE.Vector3();
+        const sampledUV = new THREE.Vector2();
+        const sampledVertexColor = new THREE.Color();
+        const finalColor = new THREE.Color();
 
-      if (samplers.length && totalWeight > 0) {
-        for (let i = 0; i < particleCount; i++) {
-          // Répartir les points sur les différents maillages.
-          let selection = Math.random() * totalWeight;
+        // Un JPEG du GLB est lu une seule fois en mémoire pour que chaque
+        // particule récupère la couleur exacte de son point sur la surface.
+        const imageCache = new Map<THREE.Texture, ImageData | null>();
+        function imageDataFor(texture: THREE.Texture): ImageData | null {
+          if (imageCache.has(texture)) return imageCache.get(texture) ?? null;
+          const image = texture.image;
+          if (!image?.width || !image?.height) {
+            imageCache.set(texture, null);
+            return null;
+          }
+          try {
+            const canvas = document.createElement("canvas");
+            canvas.width = image.width;
+            canvas.height = image.height;
+            const context = canvas.getContext("2d", {
+              willReadFrequently: true,
+            });
+            if (!context) throw new Error("2D canvas unavailable");
+            context.drawImage(image as CanvasImageSource, 0, 0);
+            const pixels = context.getImageData(
+              0,
+              0,
+              canvas.width,
+              canvas.height,
+            );
+            imageCache.set(texture, pixels);
+            return pixels;
+          } catch (reason) {
+            console.warn("Lecture des couleurs de texture impossible", reason);
+            imageCache.set(texture, null);
+            return null;
+          }
+        }
+
+        scene.updateMatrixWorld(true);
+        for (let i = 0; i < PARTICLE_COUNT; i++) {
+          let choice = Math.random() * total;
           let meshIndex = weights.length - 1;
-
           for (let j = 0; j < weights.length; j++) {
-            selection -= weights[j];
-
-            if (selection <= 0) {
+            choice -= weights[j];
+            if (choice <= 0) {
               meshIndex = j;
               break;
             }
           }
 
-          samplers[meshIndex].sample(point);
+          const chosenMesh = meshes[meshIndex];
+          sampledUV.set(0, 0);
+          sampledVertexColor.setRGB(1, 1, 1);
+          samplers[meshIndex].sample(
+            sample,
+            undefined,
+            sampledVertexColor,
+            sampledUV,
+          );
 
-          // Coordonnées locales vers le groupe principal.
-          meshes[meshIndex].localToWorld(point);
-          sceneGroup.worldToLocal(point);
+          // Le GLB contient des UV et un JPEG : chaque point hérite
+          // de la couleur du lierre, du métal ou du sol qu'il recouvre.
+          const meshMaterial = Array.isArray(chosenMesh.material)
+            ? chosenMesh.material[0]
+            : chosenMesh.material;
+          const standardMaterial = meshMaterial as THREE.MeshStandardMaterial;
+          finalColor.copy(standardMaterial.color ?? new THREE.Color(0xffffff));
+          const texture = standardMaterial.map;
+          if (texture && chosenMesh.geometry.hasAttribute("uv")) {
+            const pixels = imageDataFor(texture);
+            if (pixels) {
+              const u = sampledUV.x - Math.floor(sampledUV.x);
+              const v = sampledUV.y - Math.floor(sampledUV.y);
+              const px = Math.min(
+                pixels.width - 1,
+                Math.floor(u * pixels.width),
+              );
+              const py = Math.min(
+                pixels.height - 1,
+                Math.floor((1 - v) * pixels.height),
+              );
+              const pixelIndex = (py * pixels.width + px) * 4;
+              // Les JPEG utilisent sRGB ; les attributs de couleur Three.js
+              // attendent des valeurs linéaires.
+              const texel = new THREE.Color().setRGB(
+                pixels.data[pixelIndex] / 255,
+                pixels.data[pixelIndex + 1] / 255,
+                pixels.data[pixelIndex + 2] / 255,
+                THREE.SRGBColorSpace,
+              );
+              finalColor.multiply(texel);
+            }
+          }
+          if (chosenMesh.geometry.hasAttribute("color")) {
+            finalColor.multiply(sampledVertexColor);
+          }
 
-          const offset = i * 3;
+          chosenMesh.localToWorld(sample);
+          pivot.worldToLocal(sample);
 
-          initial[offset] = positions[offset] = point.x;
-          initial[offset + 1] = positions[offset + 1] = point.y;
-          initial[offset + 2] = positions[offset + 2] = point.z;
+          const k = i * 3;
+          colors[k] = finalColor.r;
+          colors[k + 1] = finalColor.g;
+          colors[k + 2] = finalColor.b;
+          initial[k] = sample.x;
+          initial[k + 1] = sample.y;
+          initial[k + 2] = sample.z;
+          positions[k] = positions[k + 1] = positions[k + 2] = 100000;
 
-          motion[offset] = (Math.random() - 0.5) * 2;
-          motion[offset + 1] = 0.4 + Math.random() * 1.8;
-          motion[offset + 2] = (Math.random() - 0.5) * 2;
+          directions[k] = Math.random() - 0.5;
+          directions[k + 1] = Math.random() * 1.3 - 0.25;
+          directions[k + 2] = Math.random() - 0.5;
         }
+
+        samplePositions = initial;
+        sampleDirections = directions;
+
+        const geometry = new THREE.BufferGeometry();
+        geometry.setAttribute(
+          "position",
+          new THREE.BufferAttribute(positions, 3),
+        );
+        geometry.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+        const material = new THREE.PointsMaterial({
+          color: 0xffffff,
+          vertexColors: true,
+          //size: 0.017,
+          //size: 0.07,
+          size: 0.037,
+          transparent: true,
+          opacity: 0.95,
+          sizeAttenuation: true,
+          depthWrite: false,
+        });
+
+        particles = new THREE.Points(geometry, material);
+        particles.frustumCulled = false;
+        particles.visible = false;
+        pivot.add(particles);
       }
-
-      initialPositions = initial;
-      directions = motion;
-
-      const geometry = new THREE.BufferGeometry();
-      geometry.setAttribute(
-        "position",
-        new THREE.BufferAttribute(positions, 3),
-      );
-
-      const material = new THREE.PointsMaterial({
-        color: 0xff6857,
-        size: 0.012,
-        transparent: true,
-        opacity: 0,
-        depthWrite: false,
-        sizeAttenuation: true,
-      });
-
-      points = new THREE.Points(geometry, material);
-      points.visible = false;
-      points.frustumCulled = false;
-
-      sceneGroup.add(points);
 
       loading.value = false;
     },
-
     undefined,
-
     (reason) => {
       if (disposed) return;
-
-      console.error("Erreur du modèle 3D :", reason);
+      console.error("Chargement GLB :", reason);
       loading.value = false;
       error.value = true;
     },
   );
 
+  function onPointerMove(event: PointerEvent) {
+    if (!loadedMeshes.length || prefersReducedMotion) return;
+    const rect = renderer.domElement.getBoundingClientRect();
+    mouse.set(
+      ((event.clientX - rect.left) / rect.width) * 2 - 1,
+      -((event.clientY - rect.top) / rect.height) * 2 + 1,
+    );
+    raycaster.setFromCamera(mouse, camera);
+    const hits = raycaster.intersectObjects(loadedMeshes, false);
+    if (hits.length) {
+      hoverTarget.copy(hits[0].point);
+      if (desiredHover === 0) hoverCurrent.copy(hoverTarget);
+      desiredHover = 1;
+    } else {
+      desiredHover = 0;
+    }
+  }
+
+  function onPointerLeave() {
+    desiredHover = 0;
+  }
+
+  renderer.domElement.addEventListener("pointermove", onPointerMove);
+  renderer.domElement.addEventListener("pointerleave", onPointerLeave);
+
   function animate() {
     if (disposed) return;
+    rafId = requestAnimationFrame(animate);
 
-    animationId = window.requestAnimationFrame(animate);
+    // La rotation au scroll est indépendante des particules.
+    const progress = prefersReducedMotion ? 0.5 : scrollProgress();
+    //pivot.rotation.y = -0.17 + progress * 0.35;
+    pivot.rotation.y = 0.19 + progress * -0.8;
+    scene.updateMatrixWorld(true);
 
-    const progress = getScrollProgress();
+    hoverStrength = THREE.MathUtils.lerp(hoverStrength, desiredHover, 0.13);
+    hoverCurrent.lerp(hoverTarget, 0.2);
+    hoverUniforms.strength.value = hoverStrength;
 
-    // Rotation limitée à environ 20 degrés.
-    sceneGroup.rotation.y = -0.17 + progress * 0.35;
-
-    // Apparition des particules à partir de 45 %.
-    const dissolution = clamp((progress - 0.45) / 0.55);
-
-    for (const material of modelMaterials) {
-      material.opacity = 1 - dissolution;
-    }
-
-    if (points && initialPositions && directions) {
-      const attribute = points.geometry.getAttribute(
+    if (particles && samplePositions && sampleDirections) {
+      const attribute = particles.geometry.getAttribute(
         "position",
       ) as THREE.BufferAttribute;
-
       const values = attribute.array as Float32Array;
+      const radius = (HOVER_RADIUS * hoverStrength) / scale;
 
-      for (let i = 0; i < values.length; i++) {
-        values[i] = initialPositions[i] + directions[i] * dissolution * 0.9;
+      localHover.copy(hoverCurrent);
+      pivot.worldToLocal(localHover);
+      const radiusSq = radius * radius;
+
+      for (let i = 0; i < samplePositions.length; i += 3) {
+        const dx = samplePositions[i] - localHover.x;
+        const dy = samplePositions[i + 1] - localHover.y;
+        const dz = samplePositions[i + 2] - localHover.z;
+        const distanceSq = dx * dx + dy * dy + dz * dz;
+
+        if (hoverStrength > 0.02 && distanceSq < radiusSq) {
+          const fade = 1 - distanceSq / Math.max(radiusSq, 0.00001);
+          const offset = fade * hoverStrength * (0.25 / scale);
+          values[i] = samplePositions[i] + sampleDirections[i] * offset;
+          values[i + 1] =
+            samplePositions[i + 1] + sampleDirections[i + 1] * offset;
+          values[i + 2] =
+            samplePositions[i + 2] + sampleDirections[i + 2] * offset;
+        } else {
+          // Les particules hors du curseur restent invisibles.
+          values[i] = values[i + 1] = values[i + 2] = 100000;
+        }
       }
 
       attribute.needsUpdate = true;
-
-      const material = points.material as THREE.PointsMaterial;
-      material.opacity = dissolution * (1 - dissolution * 0.7);
-      points.visible = dissolution > 0;
+      particles.visible = hoverStrength > 0.02;
     }
 
     renderer.render(scene, camera);
   }
 
-  const observer = new ResizeObserver(resize);
-  observer.observe(container);
-
+  const resizeObserver = new ResizeObserver(resize);
+  resizeObserver.observe(container);
   resize();
   animate();
 
   destroy = () => {
     disposed = true;
+    cancelAnimationFrame(rafId);
+    resizeObserver.disconnect();
+    renderer.domElement.removeEventListener("pointermove", onPointerMove);
+    renderer.domElement.removeEventListener("pointerleave", onPointerLeave);
 
-    window.cancelAnimationFrame(animationId);
-    observer.disconnect();
-
-    if (points) {
-      points.geometry.dispose();
-      (points.material as THREE.Material).dispose();
-    }
-
-    for (const geometry of originalGeometries) {
-      geometry.dispose();
-    }
-
-    for (const material of [...originalMaterials, ...modelMaterials]) {
-      material.dispose();
-    }
-
+    particles?.geometry.dispose();
+    particles?.material.dispose();
+    sourceGeometries.forEach((g) => g.dispose());
+    clonedMaterials.forEach((m) => m.dispose());
+    sourceMaterials.forEach((m) => m.dispose());
+    sourceTextures.forEach((t) => t.dispose());
     renderer.dispose();
     renderer.domElement.remove();
   };
 });
 
-onBeforeUnmount(() => {
-  destroy();
-});
+onBeforeUnmount(() => destroy());
 </script>
 
 <style scoped lang="scss">
 .barriere-3d {
   position: relative;
-  min-height: 220vh;
+  min-height: 190vh;
   background: #f7f3ec;
 
   &__sticky {
@@ -350,12 +525,14 @@ onBeforeUnmount(() => {
   &__canvas {
     width: 100%;
     height: 100%;
+    touch-action: pan-y;
   }
 
   &__status,
   &__caption {
     position: absolute;
     left: 24px;
+    z-index: 1;
     color: #111111;
     font-size: 0.9rem;
     pointer-events: none;
@@ -364,7 +541,6 @@ onBeforeUnmount(() => {
   &__status {
     top: 24px;
   }
-
   &__caption {
     bottom: 32px;
   }

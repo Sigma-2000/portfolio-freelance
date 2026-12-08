@@ -1,19 +1,17 @@
 <template>
   <main class="test-barriere">
     <section class="test-barriere__intro">
-      <p>EXPÉRIMENTATION 3D — PHOTOGRAMMÉTRIE</p>
-
+      <p class="test-barriere__eyebrow">EXPÉRIMENTATION 3D — PHOTOGRAMMÉTRIE</p>
       <h1>Quand le réel devient numérique.</h1>
-
       <p>
-        Une grille végétalisée capturée en photogrammétrie. Faites défiler pour
-        découvrir sa transformation.
+        Une barrière végétalisée capturée en photogrammétrie. Fais défiler pour
+        la voir pivoter, puis passe la souris sur la matière pour la transformer
+        localement en particules.
       </p>
     </section>
 
     <ClientOnly>
       <BarriereLierre3D />
-
       <template #fallback>
         <div class="test-barriere__fallback">
           Chargement de l'expérience 3D…
@@ -31,9 +29,7 @@
 <script setup lang="ts">
 import BarriereLierre3D from "~/components/three/Barriereliere3D.client.vue";
 
-definePageMeta({
-  layout: false,
-});
+definePageMeta({ layout: false });
 
 useSeoMeta({
   title: "Test 3D — Barrière végétalisée",
@@ -55,6 +51,11 @@ useSeoMeta({
     padding: 48px 6vw;
   }
 
+  &__eyebrow {
+    letter-spacing: 0.12em;
+    font-size: 0.8rem;
+  }
+
   h1,
   h2 {
     max-width: 850px;
@@ -69,8 +70,8 @@ useSeoMeta({
   }
 
   &__fallback {
-    min-height: 100vh;
     display: grid;
+    min-height: 100vh;
     place-items: center;
   }
 }
