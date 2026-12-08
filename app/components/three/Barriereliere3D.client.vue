@@ -33,7 +33,8 @@ const error = ref(false);
 const MODEL_TILT_X = -Math.PI / 2;
 const MODEL_YAW = 0; // Si on voit le dos, essayer Math.PI.
 //const HOVER_RADIUS = 0.38; // Rayon visible de la transformation.
-const HOVER_RADIUS = 0.7;
+//const HOVER_RADIUS = 0.7;
+const HOVER_RADIUS = 0.55;
 //const PARTICLE_COUNT = 16000;
 const PARTICLE_COUNT = 70000;
 const CAMERA_HEIGHT = 2.5; // Vue légèrement plongeante. Essayer 0.8 à 1.6.
@@ -365,6 +366,7 @@ onMounted(() => {
 
           directions[k] = Math.random() - 0.5;
           directions[k + 1] = Math.random() * 1.3 - 0.25;
+          //directions[k + 1] = 0.5 + Math.random() * 2.2;
           directions[k + 2] = Math.random() - 0.5;
         }
 
@@ -382,7 +384,8 @@ onMounted(() => {
           vertexColors: true,
           //size: 0.017,
           //size: 0.07,
-          size: 0.037,
+          //size: 0.037,
+          size: 0.025,
           transparent: true,
           opacity: 0.95,
           sizeAttenuation: true,
@@ -438,7 +441,11 @@ onMounted(() => {
     // La rotation au scroll est indépendante des particules.
     const progress = prefersReducedMotion ? 0.5 : scrollProgress();
     //pivot.rotation.y = -0.17 + progress * 0.35;
+    //pivot.rotation.y = 0.19 + progress * -0.8;
+    //pivot.position.z = -0.25 * progress;
     pivot.rotation.y = 0.19 + progress * -0.8;
+    //pivot.position.z = -0.25 * progress;
+    pivot.position.z = -0.7 * progress;
     scene.updateMatrixWorld(true);
 
     hoverStrength = THREE.MathUtils.lerp(hoverStrength, desiredHover, 0.13);
@@ -465,6 +472,7 @@ onMounted(() => {
         if (hoverStrength > 0.02 && distanceSq < radiusSq) {
           const fade = 1 - distanceSq / Math.max(radiusSq, 0.00001);
           const offset = fade * hoverStrength * (0.25 / scale);
+          //const offset = fade * hoverStrength * (0.35 / scale);
           values[i] = samplePositions[i] + sampleDirections[i] * offset;
           values[i + 1] =
             samplePositions[i + 1] + sampleDirections[i + 1] * offset;
