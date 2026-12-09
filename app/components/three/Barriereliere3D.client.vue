@@ -1,20 +1,12 @@
 <template>
-  <section ref="sectionEl" class="barriere-3d">
-    <div class="barriere-3d__sticky">
-      <div ref="canvasEl" class="barriere-3d__canvas" />
-
-      <p v-if="loading" class="barriere-3d__status">
-        Chargement de la barrière 3D…
-      </p>
-      <p v-else-if="error" class="barriere-3d__status">
-        Impossible de charger /3d/grilles-web2.glb.
-      </p>
-
-      <p class="barriere-3d__caption">
-        Survole la barrière pour révéler les particules.
-      </p>
-    </div>
-  </section>
+  <!-- Le hero gère le loader et la sphère, ici uniquement la scène 3D. -->
+  <div
+    ref="sectionEl"
+    class="barriere-3d"
+    :class="{ 'barriere-3d--ready': ready }"
+  >
+    <div ref="canvasEl" class="barriere-3d__canvas" />
+  </div>
 </template>
 
 <script setup lang="ts">
@@ -25,19 +17,23 @@ import { MeshSurfaceSampler } from "three/addons/math/MeshSurfaceSampler.js";
 
 const sectionEl = ref<HTMLElement | null>(null);
 const canvasEl = ref<HTMLElement | null>(null);
-const loading = ref(true);
-const error = ref(false);
+// Le composant parent (HomeHero) affiche le loader sur la sphère.
+const ready = ref(false);
+const emit = defineEmits<{ ready: []; error: [] }>();
 
 // Réglages visuels à ajuster si nécessaire.
 // Le scan semble exporté en Z-up : -90° autour de X le remet debout.
 const MODEL_TILT_X = -Math.PI / 2;
 const MODEL_YAW = 0; // Si on voit le dos, essayer Math.PI.
-//const HOVER_RADIUS = 0.38; // Rayon visible de la transformation.
 //const HOVER_RADIUS = 0.7;
 const HOVER_RADIUS = 0.55;
-//const PARTICLE_COUNT = 16000;
-const PARTICLE_COUNT = 70000;
-const CAMERA_HEIGHT = 2.5; // Vue légèrement plongeante. Essayer 0.8 à 1.6.
+const IS_MOBILE = window.matchMedia("(max-width: 767px)").matches;
+
+const PARTICLE_COUNT = IS_MOBILE ? 16000 : 70000;
+//10000?
+
+// Hauteur adaptée à chaque écran
+const CAMERA_HEIGHT = IS_MOBILE ? 3.5 : 2.5;
 
 let destroy = () => {};
 
@@ -45,6 +41,7 @@ onMounted(() => {
   const section = sectionEl.value;
   const container = canvasEl.value;
   if (!section || !container) return;
+  const hero = section.closest<HTMLElement>(".home-hero") ?? section;
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
@@ -76,7 +73,6 @@ onMounted(() => {
   const mouse = new THREE.Vector2();
   const hoverTarget = new THREE.Vector3();
   const hoverCurrent = new THREE.Vector3();
-  const temp = new THREE.Vector3();
   const localHover = new THREE.Vector3();
 
   const hoverUniforms = {
@@ -110,8 +106,9 @@ onMounted(() => {
   const clamp = (v: number) => Math.max(0, Math.min(1, v));
 
   function scrollProgress() {
-    const rect = section.getBoundingClientRect();
-    const distance = Math.max(section.offsetHeight - window.innerHeight, 1);
+    // 0 au sommet du hero, 1 lorsqu'il a défilé d'une hauteur environ.
+    const rect = hero.getBoundingClientRect();
+    const distance = Math.max(hero.offsetHeight, window.innerHeight * 0.8);
     return clamp(-rect.top / distance);
   }
 
@@ -129,8 +126,14 @@ onMounted(() => {
     const forWidth = 3.6 / (2 * Math.tan(fovX / 2));
     const forHeight = 2.5 / (2 * Math.tan(fovY / 2));
 
-    //camera.position.set(0, CAMERA_HEIGHT, Math.max(forWidth, forHeight) * 1.2);
-    camera.position.set(0, CAMERA_HEIGHT, Math.max(forWidth, forHeight) * 0.7);
+    //camera.position.set(0, CAMERA_HEIGHT, Math.max(forWidth, forHeight) * 1.2); valeur de face
+    const cameraDistance = IS_MOBILE ? 0.8 : 0.7;
+
+    camera.position.set(
+      0,
+      CAMERA_HEIGHT,
+      Math.max(forWidth, forHeight) * cameraDistance,
+    );
     camera.lookAt(0, 0, 0);
     renderer.setSize(width, height);
   }
@@ -138,7 +141,7 @@ onMounted(() => {
   // Modifie uniquement le rendu des pixels proches du curseur.
   // La texture et tout le reste du maillage sont conservés.
   function makeHoverMaterial(original: THREE.Material): THREE.Material {
-    const material = original.clone();
+    const material = original.clone(); //on rajoute un clone pour modifier lui et pas le gbl
     material.side = THREE.DoubleSide;
     material.onBeforeCompile = (shader) => {
       shader.uniforms.uHoverCenter = hoverUniforms.center;
@@ -155,7 +158,7 @@ onMounted(() => {
         `#include <worldpos_vertex>
          vHoverWorldPosition = (modelMatrix * vec4(transformed, 1.0)).xyz;`,
       );
-
+      //position 3D
       shader.fragmentShader = shader.fragmentShader.replace(
         "#include <common>",
         `#include <common>
@@ -164,6 +167,8 @@ onMounted(() => {
          uniform float uHoverRadius;
          uniform float uHoverStrength;`,
       );
+      /*rayon pour intensité de l'effet particule 
+      et bruit pseudo-aléatoire avec sin, dot et fract. discard fais disparaitre*/
       shader.fragmentShader = shader.fragmentShader.replace(
         "#include <clipping_planes_fragment>",
         `#include <clipping_planes_fragment>
@@ -191,7 +196,7 @@ onMounted(() => {
 
   const loader = new GLTFLoader();
   loader.load(
-    "/3d/grilles-web2.glb",
+    "/3d/grilles-web2-4k.glb",
     (gltf) => {
       if (disposed) return;
 
@@ -237,7 +242,8 @@ onMounted(() => {
         const position = mesh.geometry.getAttribute("position");
         return (index ? index.count : position.count) >= 3;
       });
-
+      //Chaque sampler permet de choisir des points sur la surface d'un maillage.
+      //multiplier par 3 car chaque particules à 3 coordonées (x,y,z)
       if (meshes.length) {
         const samplers = meshes.map((mesh) =>
           new MeshSurfaceSampler(mesh).build(),
@@ -270,6 +276,7 @@ onMounted(() => {
             return null;
           }
           try {
+            //sert à lire les pixels du JPEG contenu dans le GLB.
             const canvas = document.createElement("canvas");
             canvas.width = image.width;
             canvas.height = image.height;
@@ -356,6 +363,7 @@ onMounted(() => {
           pivot.worldToLocal(sample);
 
           const k = i * 3;
+          //K=x, K+1= Y K+2= Z
           colors[k] = finalColor.r;
           colors[k + 1] = finalColor.g;
           colors[k + 2] = finalColor.b;
@@ -366,7 +374,7 @@ onMounted(() => {
 
           directions[k] = Math.random() - 0.5;
           directions[k + 1] = Math.random() * 1.3 - 0.25;
-          //directions[k + 1] = 0.5 + Math.random() * 2.2;
+          //directions[k + 1] = 0.5 + Math.random() * 2.2; plus en hauteur
           directions[k + 2] = Math.random() - 0.5;
         }
 
@@ -398,14 +406,20 @@ onMounted(() => {
         pivot.add(particles);
       }
 
-      loading.value = false;
+      // Un premier rendu préparé avant de retirer le loader du hero.
+      resize();
+      renderer.render(scene, camera);
+      requestAnimationFrame(() => {
+        if (disposed) return;
+        ready.value = true;
+        emit("ready");
+      });
     },
     undefined,
     (reason) => {
       if (disposed) return;
       console.error("Chargement GLB :", reason);
-      loading.value = false;
-      error.value = true;
+      emit("error");
     },
   );
 
@@ -434,12 +448,18 @@ onMounted(() => {
   renderer.domElement.addEventListener("pointermove", onPointerMove);
   renderer.domElement.addEventListener("pointerleave", onPointerLeave);
 
+  let running = false;
+  let isInViewport = true;
+
   function animate() {
-    if (disposed) return;
-    rafId = requestAnimationFrame(animate);
+    if (disposed || !running) return;
 
     // La rotation au scroll est indépendante des particules.
-    const progress = prefersReducedMotion ? 0.5 : scrollProgress();
+
+    // Ancienne version : angle situé au milieu de l'animation
+    // const progress = prefersReducedMotion ? 0.5 : scrollProgress();
+    // Version accessible : conserver la vue initiale
+    const progress = prefersReducedMotion ? 0 : scrollProgress();
     //pivot.rotation.y = -0.17 + progress * 0.35;
     //pivot.rotation.y = 0.19 + progress * -0.8;
     //pivot.position.z = -0.25 * progress;
@@ -447,12 +467,15 @@ onMounted(() => {
     //pivot.position.z = -0.25 * progress;
     pivot.position.z = -0.7 * progress;
     scene.updateMatrixWorld(true);
-
+    //lerp signifie linear interpolation.
     hoverStrength = THREE.MathUtils.lerp(hoverStrength, desiredHover, 0.13);
     hoverCurrent.lerp(hoverTarget, 0.2);
     hoverUniforms.strength.value = hoverStrength;
 
-    if (particles && samplePositions && sampleDirections) {
+    // AUCUNE boucle sur 70 000 particules tant qu'il n'y a pas de survol.
+    if (hoverStrength <= 0.02) {
+      if (particles) particles.visible = false;
+    } else if (particles && samplePositions && sampleDirections) {
       const attribute = particles.geometry.getAttribute(
         "position",
       ) as THREE.BufferAttribute;
@@ -489,16 +512,52 @@ onMounted(() => {
     }
 
     renderer.render(scene, camera);
+    rafId = requestAnimationFrame(animate);
   }
+
+  function startAnimation() {
+    if (running || disposed) return;
+    running = true;
+    rafId = requestAnimationFrame(animate);
+  }
+
+  function stopAnimation() {
+    running = false;
+    cancelAnimationFrame(rafId);
+    // Ne pas conserver un survol actif pendant que le hero est hors écran.
+    desiredHover = 0;
+    hoverStrength = 0;
+    hoverUniforms.strength.value = 0;
+    if (particles) particles.visible = false;
+  }
+
+  // Le GPU et le CPU ne travaillent plus quand le hero est hors écran.
+  const visibilityObserver = new IntersectionObserver(
+    ([entry]) => {
+      isInViewport = entry.isIntersecting;
+      if (isInViewport && !document.hidden) startAnimation();
+      else stopAnimation();
+    },
+    { threshold: 0.01 },
+  );
+  visibilityObserver.observe(hero);
+
+  function onVisibilityChange() {
+    if (document.hidden) stopAnimation();
+    else if (isInViewport) startAnimation();
+  }
+  document.addEventListener("visibilitychange", onVisibilityChange);
 
   const resizeObserver = new ResizeObserver(resize);
   resizeObserver.observe(container);
   resize();
-  animate();
+  // L'IntersectionObserver démarre la boucle si la section est visible.
 
   destroy = () => {
     disposed = true;
-    cancelAnimationFrame(rafId);
+    stopAnimation();
+    visibilityObserver.disconnect();
+    document.removeEventListener("visibilitychange", onVisibilityChange);
     resizeObserver.disconnect();
     renderer.domElement.removeEventListener("pointermove", onPointerMove);
     renderer.domElement.removeEventListener("pointerleave", onPointerLeave);
@@ -516,41 +575,3 @@ onMounted(() => {
 
 onBeforeUnmount(() => destroy());
 </script>
-
-<style scoped lang="scss">
-.barriere-3d {
-  position: relative;
-  min-height: 190vh;
-  background: #f7f3ec;
-
-  &__sticky {
-    position: sticky;
-    top: 0;
-    height: 100svh;
-    overflow: hidden;
-  }
-
-  &__canvas {
-    width: 100%;
-    height: 100%;
-    touch-action: pan-y;
-  }
-
-  &__status,
-  &__caption {
-    position: absolute;
-    left: 24px;
-    z-index: 1;
-    color: #111111;
-    font-size: 0.9rem;
-    pointer-events: none;
-  }
-
-  &__status {
-    top: 24px;
-  }
-  &__caption {
-    bottom: 32px;
-  }
-}
-</style>

@@ -3,7 +3,6 @@
 
 .home-hero {
   position: relative;
-
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-items: center;
@@ -12,8 +11,7 @@
   // MOBILE
   padding: 16px var(--page-padding) 32px;
   background: $color-ivory;
-
-  overflow: visible;
+  //overflow: visible;
 
   // TABLETTE
   @include respond-to("tablet") {
@@ -23,70 +21,73 @@
   }
 
   // DESKTOP
-  @include respond-to("desktop") {
-    grid-template-columns:
-      minmax(0, 1.08fr)
-      minmax(0, 0.92fr);
 
-    gap: 32px;
-    padding-top: 22px;
-    padding-bottom: 20px;
+  @include respond-to("desktop") {
+    // Ancien affichage en deux colonnes
+    // grid-template-columns:
+    //   minmax(0, 1.08fr)
+    //   minmax(0, 0.92fr);
+
+    // Nouvelle composition : texte puis 3D
+    grid-template-columns: minmax(0, 1fr);
+
+    gap: 12px;
+    //gap: 32px;
+    //padding-top: 22px;
+    //padding-bottom: 20px;
   }
 
   // GRAND DESKTOP
   @include respond-to("large-desktop") {
-    gap: 48px;
-    padding-top: 24px;
-    padding-bottom: 24px;
+    //gap: 48px;
+    //padding-top: 24px;
+    //padding-bottom: 24px;
   }
 }
 
-// CONTENU
+// CONTENU — reste au-dessus du visuel interactif
 .home-hero__content {
   position: relative;
-  z-index: 2;
+  z-index: 4;
   margin-top: 10px;
   width: 100%;
   min-width: 0;
   max-width: 860px;
+
   @include respond-to("large-desktop") {
-    transform: translateY(-20px);
+    transform: none;
   }
 }
 
 // PETIT TEXTE AU-DESSUS DU TITRE
 .home-hero__eyebrow {
   margin: 0 0 12px;
-
   font-family: $font-sans;
   font-size: 1rem;
   font-weight: $weight-semibold;
-
   text-transform: uppercase;
   letter-spacing: 0.15em;
   line-height: 1.4;
-
   color: $color-charcoal;
+
   @include respond-to("desktop") {
     transform: translateY(-15px);
   }
+
   @include respond-to("large-desktop") {
-    transform: translateY(-40px);
+    //transform: none;
+    transform: translateY(5px);
   }
 }
 
 // GRAND TITRE
 .home-hero__title {
   margin: 0;
-
-  // Mobile : réduit pour ne pas casser la mise en page
   font-family: $font-serif;
   font-size: 2.5rem;
   font-weight: $weight-regular;
-
   line-height: 1.02;
   letter-spacing: -0.04em;
-
   color: $color-black;
 
   @include respond-to("tablet") {
@@ -97,6 +98,7 @@
     font-size: 3.6rem;
     line-height: 0.98;
   }
+
   @include respond-to("large-desktop") {
     font-size: 4.45rem;
   }
@@ -111,11 +113,9 @@
 .home-hero__intro {
   max-width: 660px;
   margin: 24px 0 0;
-
   font-family: $font-sans;
   font-size: 1rem;
   line-height: 1.55;
-
   color: $color-charcoal;
 
   @include respond-to("desktop") {
@@ -127,11 +127,9 @@
 .home-hero__text {
   max-width: 660px;
   margin: 14px 0 0;
-
   font-family: $font-sans;
   font-size: 1rem;
   line-height: 1.55;
-
   color: $color-grey-dark;
 
   @include respond-to("desktop") {
@@ -145,7 +143,6 @@
   flex-direction: column;
   align-items: stretch;
   gap: 12px;
-
   margin-top: 24px;
 
   @include respond-to("tablet") {
@@ -162,17 +159,13 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-
   min-height: 44px;
   padding: 12px 20px;
-
   border-radius: $radius-pill;
-
   font-family: $font-sans;
   font-size: 0.875rem;
   font-weight: $weight-semibold;
   text-decoration: none;
-
   transition:
     background $transition-fast,
     color $transition-fast,
@@ -198,38 +191,48 @@
   }
 }
 
-// ZONE VISUELLE
+// ZONE VISUELLE : contient la sphère et la 3D superposée
 .home-hero__visual {
   position: relative;
-
+  isolation: isolate; // Les couches de ce visuel ne débordent pas sur le texte
   display: flex;
   align-items: center;
   justify-content: center;
-
   min-width: 0;
   min-height: 280px;
+  // La 3D peut déborder de sa zone visuelle,
+  // mais ne doit pas créer de scroll horizontal.
+  overflow-x: clip;
 
   @include respond-to("tablet") {
     min-height: 400px;
   }
 
   @include respond-to("desktop") {
-    min-height: 0;
-    justify-content: flex-end;
+    //min-height: 0;
+    //justify-content: flex-end;
+    min-height: 480px;
+    justify-content: center;
+  }
+  @include respond-to("large-desktop") {
+    min-height: 560px;
+    justify-content: center;
+
+    // Décale ensemble la sphère et la barrière.
+    transform: translate(40px, -65px);
   }
 }
 
-// CERCLE CORAIL
+// CERCLE CORAIL : dégradé et dimensions d'origine conservés
 .home-hero__circle {
   position: relative;
   z-index: 1;
-
-  // Ne dépasse pas la largeur de sa colonne
-  width: min(82vw, 100%);
+  pointer-events: none;
+  width: min(56vw, 100%);
+  //width: min(82vw, 100%);
   max-width: 500px;
   aspect-ratio: 1;
   flex-shrink: 0;
-
   border-radius: 50%;
 
   background:
@@ -254,7 +257,6 @@
         rgba(255, 104, 87, 0) 100%
       );
 
-  // Halo plus diffus, moins marqué à la frontière
   box-shadow:
     0 0 55px 10px rgba(255, 104, 87, 0.08),
     0 0 110px 20px rgba(255, 104, 87, 0.045);
@@ -264,13 +266,69 @@
   }
 
   @include respond-to("desktop") {
-    width: min(36vw, 100%);
+    width: min(39vw, 100%);
     max-width: 560px;
   }
 
   @include respond-to("large-desktop") {
     width: min(39vw, 100%);
     max-width: 620px;
+  }
+}
+
+// AJOUT 3D : barrière au premier plan, sans ajouter de hauteur au hero
+.home-hero__3d {
+  position: absolute;
+  z-index: 2;
+  inset: -10% -15%; // Ajuster ici le débordement autour du cercle
+  pointer-events: none;
+
+  @include respond-to("desktop") {
+    //inset: -22% -25%; // Plus d'espace pour la barrière horizontale
+    inset: -15% -12%;
+  }
+
+  // On autorise le survol uniquement quand Three.js est prêt.
+  .barriere-3d--ready {
+    pointer-events: auto;
+  }
+}
+
+// AJOUT LOADER : centré SUR la sphère, non bloquant
+.home-hero__loader {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  font-family: $font-sans;
+  font-size: 0.82rem;
+  font-weight: $weight-semibold;
+  text-align: center;
+  color: $color-charcoal;
+}
+
+.home-hero__loader-content {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  max-width: 180px;
+  padding: 12px;
+}
+
+.home-hero__loader-dot {
+  width: 22px;
+  height: 22px;
+  border: 2px solid rgba(17, 17, 17, 0.2);
+  border-top-color: $color-charcoal;
+  border-radius: 50%;
+  animation: barriere-loader-spin 800ms linear infinite;
+}
+
+@keyframes barriere-loader-spin {
+  to {
+    transform: rotate(360deg);
   }
 }
 
@@ -305,7 +363,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .button {
+  .button,
+  .home-hero__loader-dot {
     transition: none;
+    animation: none;
   }
 }
