@@ -6,10 +6,10 @@
 // ========================================
 
 .about-section {
-  background: $color-ivory;
-
+  //background: $color-ivory;
+  background: #eee9e1;
   &__inner {
-    padding: 56px var(--page-padding) 80px;
+    padding: 40px var(--page-padding) 80px;
     min-width: 0;
   }
 
@@ -28,6 +28,17 @@
 
   &__eyebrow {
     margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+
+    &::after {
+      content: "";
+      flex: 0.4;
+      height: 1px;
+      background: $color-charcoal;
+    }
 
     font-family: $font-sans;
     font-size: 1rem;
@@ -219,8 +230,8 @@
 
   @include respond-to("tablet") {
     &__inner {
-      padding-top: 72px;
-      padding-bottom: 96px;
+      padding-top: 48px;
+      padding-bottom: 48px;
     }
 
     &__title {
@@ -238,8 +249,8 @@
 
   @include respond-to("desktop") {
     &__inner {
-      padding-top: 88px;
-      padding-bottom: 112px;
+      padding-top: 56px;
+      padding-bottom: 56px;
     }
 
     // On conserve l'organisation d'origine :

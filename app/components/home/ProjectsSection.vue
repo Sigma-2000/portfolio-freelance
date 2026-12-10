@@ -7,7 +7,7 @@ const projects = [
     category: "E-COMMERCE / ARTISTE",
     title: "Sigma.2000",
     description:
-      "Une boutique e-commerce pensée pour mettre en valeur un univers artistique singulier.",
+      "J'ai conçu et développé une boutique e-commerce sur mesure pour mettre en valeur un univers artistique singulier, tout en proposant une navigation claire et intuitive.",
     image: "/projects/sigma2000.webp",
     imageAlt: "Aperçu de la boutique e-commerce Sigma.2000",
     tags: ["E-commerce", "Design", "Développement"],
@@ -19,7 +19,7 @@ const projects = [
     category: "PRODUIT / SAAS",
     title: "Vizcab",
     description:
-      "Des interfaces métier pour faciliter l'exploration et l'utilisation des données.",
+      "J'ai travaillé sur la conception d'interfaces métier pour rendre des données complexes plus accessibles et améliorer l'expérience utilisateur.",
     image: "/projects/vizcab.webp",
     imageAlt: "Aperçu d'une interface du produit Vizcab",
     tags: ["SaaS", "Interface", "Data"],
