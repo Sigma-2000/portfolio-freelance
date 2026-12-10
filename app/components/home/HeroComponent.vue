@@ -32,7 +32,45 @@
     </div>
 
     <div class="home-hero__visual">
-      <div class="home-hero__circle"></div>
+      <!-- Sphère existante : on ne touche ni au dégradé ni aux dimensions. -->
+      <div class="home-hero__circle">
+        <!-- Loader centré DANS la sphère, même sur grand écran. -->
+        <div
+          v-if="!modelReady"
+          class="home-hero__loader"
+          role="status"
+          aria-live="polite"
+        >
+          <div class="home-hero__loader-content">
+            <span
+              v-if="!modelError"
+              class="home-hero__loader-dot"
+              aria-hidden="true"
+            />
+            <span>{{
+              modelError
+                ? "Expérience 3D indisponible"
+                : "La matière prend forme…"
+            }}</span>
+          </div>
+        </div>
+      </div>
+
+      <ClientOnly>
+        <div class="home-hero__3d">
+          <BarriereLierre3D
+            @ready="modelReady = true"
+            @error="modelError = true"
+          />
+        </div>
+      </ClientOnly>
     </div>
   </section>
 </template>
+<script setup lang="ts">
+import { ref } from "vue";
+import BarriereLierre3D from "~/components/three/Barriereliere3D.client.vue";
+
+const modelReady = ref(false);
+const modelError = ref(false);
+</script>

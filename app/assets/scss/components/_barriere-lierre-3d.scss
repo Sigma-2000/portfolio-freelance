@@ -1,0 +1,34 @@
+@use "../base/variables" as *;
+@use "../utils/mixins" as *;
+
+// Ce composant n'impose AUCUNE hauteur de section : c'est le hero qui la définit.
+.barriere-3d {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 550ms ease;
+  pointer-events: none; // la souris ne traverse pas le hero tant que non chargé
+
+  &--ready {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  &__canvas {
+    width: 100%;
+    height: 100%;
+    touch-action: pan-y;
+
+    canvas {
+      display: block;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .barriere-3d {
+    transition: none;
+  }
+}
