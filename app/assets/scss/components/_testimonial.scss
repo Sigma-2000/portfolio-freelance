@@ -6,11 +6,12 @@
 // ========================================
 
 .testimonial-section {
-  background: #eee9e2;
+  //background: #eee9e2;
+  background: $color-ivory;
   color: $color-black;
 
   &__inner {
-    padding: 64px var(--page-padding);
+    padding: 40px var(--page-padding);
   }
 
   // ========================================
@@ -18,7 +19,7 @@
   // ========================================
 
   &__heading {
-    margin-bottom: 40px;
+    margin-bottom: 32px;
   }
 
   &__eyebrow {
@@ -171,8 +172,8 @@
 
   @include respond-to("tablet") {
     &__inner {
-      padding-top: 80px;
-      padding-bottom: 80px;
+      padding-top: 48px;
+      padding-bottom: 48px;
     }
 
     &__title {
@@ -203,8 +204,8 @@
         minmax(0, 1.15fr);
       gap: 48px;
 
-      padding-top: 96px;
-      padding-bottom: 96px;
+      padding-top: 56px;
+      padding-bottom: 56px;
     }
 
     &__heading {

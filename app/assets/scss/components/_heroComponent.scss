@@ -17,7 +17,7 @@
   @include respond-to("tablet") {
     gap: 32px;
     padding-top: 16px;
-    padding-bottom: 40px;
+    padding-bottom: 32px;
   }
 
   // DESKTOP
@@ -217,9 +217,8 @@
   @include respond-to("large-desktop") {
     min-height: 560px;
     justify-content: center;
-
-    // Décale ensemble la sphère et la barrière.
-    transform: translate(40px, -65px);
+    min-height: 480px;
+    transform: translate(40px, -35px);
   }
 }
 

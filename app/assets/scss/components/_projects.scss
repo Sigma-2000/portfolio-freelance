@@ -8,9 +8,10 @@
 .projects-section {
   // Espacement vertical commun entre les trois sections.
   // Mobile : Hero (32px) + Projets (48px) = 80px.
-  padding: 48px var(--page-padding) 40px;
-  background: $color-ivory;
-
+  padding: 40px var(--page-padding) 40px;
+  //background: $color-ivory;
+  background: #eee9e1; // Fond légèrement plus soutenu
+  //border-top: 1px solid rgba(17, 17, 17, 0.14);
   // Introduction de la section
   &__heading {
     display: flex;
@@ -22,6 +23,17 @@
 
   &__eyebrow {
     margin: 0 0 16px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+
+    &::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: $color-charcoal;
+    }
 
     font-family: $font-sans;
     font-size: 1rem;
@@ -70,7 +82,7 @@
   // TABLETTE
   @include respond-to("tablet") {
     // Hero (40px) + Projets (56px) = 96px.
-    padding-top: 56px;
+    padding-top: 48px;
     padding-bottom: 48px;
 
     &__title {
@@ -81,7 +93,7 @@
   // DESKTOP
   @include respond-to("desktop") {
     // Hero (20px) + Projets (92px) = 112px.
-    padding-top: 92px;
+    padding-top: 56px;
     padding-bottom: 56px;
 
     &__title {
@@ -106,8 +118,8 @@
   // GRAND DESKTOP
   @include respond-to("large-desktop") {
     // Hero (24px) + Projets (88px) = 112px.
-    padding-top: 88px;
-
+    //padding-top: 88px;
+    padding-top: 56px;
     &__title {
       max-width: 850px;
     }
@@ -224,10 +236,7 @@
     // Ligne de séparation
     border-top: 1px solid $color-grey-light;
 
-    // Espace entre la description et la ligne
     margin-top: 4px;
-
-    // Espace entre la ligne et les tags
     padding-top: 16px;
 
     @include respond-to("desktop") {
@@ -236,6 +245,17 @@
       justify-content: space-between;
       flex-wrap: wrap;
     }
+    /*@include respond-to("desktop") {
+      flex-direction: row;
+      align-items: center;
+
+      // Ancien espacement
+      // justify-content: space-between;
+
+      justify-content: flex-start;
+      gap: 24px;
+      flex-wrap: wrap;
+    }*/
   }
 
   // Petites étiquettes

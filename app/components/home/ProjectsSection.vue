@@ -7,7 +7,7 @@ const projects = [
     category: "E-COMMERCE / ARTISTE",
     title: "Sigma.2000",
     description:
-      "Une boutique e-commerce pensée pour mettre en valeur un univers artistique singulier.",
+      "J'ai conçu et développé une boutique e-commerce sur mesure pour mettre en valeur un univers artistique singulier, tout en proposant une navigation claire et intuitive.",
     image: "/projects/sigma2000.webp",
     imageAlt: "Aperçu de la boutique e-commerce Sigma.2000",
     tags: ["E-commerce", "Design", "Développement"],

@@ -10,12 +10,21 @@
     display: flex;
     flex-direction: column;
     gap: 20px;
-    margin-bottom: 36px;
+    margin-bottom: 32px;
   }
 
   &__eyebrow {
     margin: 0 0 16px;
-
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+    &::after {
+      content: "";
+      flex: 0.75;
+      height: 1px;
+      background: $color-charcoal;
+    }
     font-family: $font-sans;
     font-size: 1rem;
     font-weight: $weight-semibold;
