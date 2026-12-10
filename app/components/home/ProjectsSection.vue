@@ -19,7 +19,7 @@ const projects = [
     category: "PRODUIT / SAAS",
     title: "Vizcab",
     description:
-      "Des interfaces métier pour faciliter l'exploration et l'utilisation des données.",
+      "J'ai travaillé sur la conception d'interfaces métier pour rendre des données complexes plus accessibles et améliorer l'expérience utilisateur.",
     image: "/projects/vizcab.webp",
     imageAlt: "Aperçu d'une interface du produit Vizcab",
     tags: ["SaaS", "Interface", "Data"],
