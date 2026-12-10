@@ -245,17 +245,6 @@
       justify-content: space-between;
       flex-wrap: wrap;
     }
-    /*@include respond-to("desktop") {
-      flex-direction: row;
-      align-items: center;
-
-      // Ancien espacement
-      // justify-content: space-between;
-
-      justify-content: flex-start;
-      gap: 24px;
-      flex-wrap: wrap;
-    }*/
   }
 
   // Petites étiquettes
