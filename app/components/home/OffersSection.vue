@@ -1,4 +1,39 @@
 <script setup lang="ts">
+import { onMounted, onBeforeUnmount, ref } from "vue";
+
+const cardsRef = ref<HTMLElement | null>(null);
+let cardsObserver: IntersectionObserver | null = null;
+
+onMounted(() => {
+  const isMobile = window.matchMedia("(max-width: 767px)").matches;
+
+  const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
+
+  if (!isMobile || reducedMotion || !cardsRef.value) return;
+
+  const cards = cardsRef.value.querySelectorAll(".offer-card");
+
+  cardsObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+
+        entry.target.classList.add("is-revealed");
+        cardsObserver?.unobserve(entry.target);
+      });
+    },
+    { threshold: 0.3 },
+  );
+
+  cards.forEach((card) => cardsObserver?.observe(card));
+});
+
+onBeforeUnmount(() => {
+  cardsObserver?.disconnect();
+});
+
 const offers = [
   {
     number: "01",
@@ -70,7 +105,7 @@ const offers = [
       </p>
     </div>
 
-    <div class="offers-section__grid">
+    <div ref="cardsRef" class="offers-section__grid">
       <NuxtLink
         v-for="offer in offers"
         :key="offer.slug"

@@ -31,10 +31,9 @@
       </div>
     </div>
 
+    <!-- Structure 3D d'origine -->
     <div class="home-hero__visual">
-      <!-- Sphère existante : on ne touche ni au dégradé ni aux dimensions. -->
       <div class="home-hero__circle">
-        <!-- Loader centré DANS la sphère, même sur grand écran. -->
         <div
           v-if="!modelReady"
           class="home-hero__loader"
@@ -47,11 +46,13 @@
               class="home-hero__loader-dot"
               aria-hidden="true"
             />
-            <span>{{
-              modelError
-                ? "Expérience 3D indisponible"
-                : "La matière prend forme…"
-            }}</span>
+            <span>
+              {{
+                modelError
+                  ? "Expérience 3D indisponible"
+                  : "La matière prend forme…"
+              }}
+            </span>
           </div>
         </div>
       </div>
@@ -64,9 +65,22 @@
           />
         </div>
       </ClientOnly>
+
+      <!-- Pastille indépendante du cadrage Three.js -->
+      <p
+        class="home-hero__hint"
+        :class="{ 'is-visible': modelReady && !modelError }"
+      >
+        <span class="home-hero__hint-icon" aria-hidden="true"></span>
+
+        <span class="home-hero__hint-desktop"> Survolez la matière </span>
+
+        <span class="home-hero__hint-mobile"> Touchez la matière </span>
+      </p>
     </div>
   </section>
 </template>
+
 <script setup lang="ts">
 import { ref } from "vue";
 import BarriereLierre3D from "~/components/three/Barriereliere3D.client.vue";

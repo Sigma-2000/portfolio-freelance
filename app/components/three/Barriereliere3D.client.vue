@@ -51,7 +51,8 @@ onMounted(() => {
     powerPreference: "high-performance",
   });
 
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  //renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setPixelRatio(IS_MOBILE ? 1 : Math.min(window.devicePixelRatio, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   container.appendChild(renderer.domElement);
 
@@ -373,8 +374,11 @@ onMounted(() => {
           positions[k] = positions[k + 1] = positions[k + 2] = 100000;
 
           directions[k] = Math.random() - 0.5;
-          directions[k + 1] = Math.random() * 1.3 - 0.25;
+          //directions[k + 1] = Math.random() * 1.3 - 0.25;
           //directions[k + 1] = 0.5 + Math.random() * 2.2; plus en hauteur
+          directions[k + 1] = IS_MOBILE
+            ? 0.8 + Math.random() * 1.8
+            : Math.random() * 1.3 - 0.25;
           directions[k + 2] = Math.random() - 0.5;
         }
 
@@ -447,6 +451,8 @@ onMounted(() => {
 
   renderer.domElement.addEventListener("pointermove", onPointerMove);
   renderer.domElement.addEventListener("pointerleave", onPointerLeave);
+  renderer.domElement.addEventListener("pointercancel", onPointerLeave);
+  renderer.domElement.addEventListener("pointerdown", onPointerMove);
 
   let running = false;
   let isInViewport = true;
@@ -561,6 +567,8 @@ onMounted(() => {
     resizeObserver.disconnect();
     renderer.domElement.removeEventListener("pointermove", onPointerMove);
     renderer.domElement.removeEventListener("pointerleave", onPointerLeave);
+    renderer.domElement.removeEventListener("pointercancel", onPointerLeave);
+    renderer.domElement.removeEventListener("pointerdown", onPointerMove);
 
     particles?.geometry.dispose();
     particles?.material.dispose();

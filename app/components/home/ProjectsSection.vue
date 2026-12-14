@@ -1,5 +1,39 @@
 <script setup lang="ts">
-// Contenu des cartes : facile à compléter plus tard.
+import { ref, onMounted, onBeforeUnmount } from "vue";
+
+const projectsGridRef = ref<HTMLElement | null>(null);
+let projectsObserver: IntersectionObserver | null = null;
+
+onMounted(() => {
+  const isMobile = window.matchMedia("(max-width: 767px)").matches;
+
+  const reducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
+
+  if (!isMobile || reducedMotion || !projectsGridRef.value) return;
+
+  const cards = projectsGridRef.value.querySelectorAll(".project-card");
+
+  projectsObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+
+        entry.target.classList.add("is-revealed");
+        projectsObserver?.unobserve(entry.target);
+      });
+    },
+    { threshold: 0.3 },
+  );
+
+  cards.forEach((card) => projectsObserver?.observe(card));
+});
+
+onBeforeUnmount(() => {
+  projectsObserver?.disconnect();
+});
+
 const projects = [
   {
     number: "01",
@@ -50,7 +84,7 @@ const projects = [
       </p>
     </div>
 
-    <div class="projects-section__grid">
+    <div ref="projectsGridRef" class="projects-section__grid">
       <article
         v-for="project in projects"
         :key="project.number"

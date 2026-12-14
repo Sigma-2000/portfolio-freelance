@@ -382,3 +382,14 @@
     transition: none;
   }
 }
+
+// Apparition des images projets sur mobile
+@media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+  .project-card {
+    &.is-revealed {
+      .project-card__image {
+        transform: scale(1.035);
+      }
+    }
+  }
+}
