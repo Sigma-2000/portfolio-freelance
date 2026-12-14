@@ -152,7 +152,23 @@ onMounted(async () => {
   });
 
   // Écoute le mouvement du curseur dans toute la fenêtre.
-  window.addEventListener("pointermove", onPointerMove);
+
+  // Animation de découverte sur écran mobile
+  const isMobile = window.matchMedia("(max-width: 767px)").matches;
+
+  if (isMobile && timeline) {
+    progressTween = gsap.to(timeline, {
+      progress: 1,
+      duration: 0.85,
+      ease: "power2.inOut",
+      repeat: 1,
+      yoyo: true,
+      repeatDelay: 0.25,
+      delay: 0,
+    });
+  } else {
+    window.addEventListener("pointermove", onPointerMove);
+  }
 });
 
 onUnmounted(() => {
