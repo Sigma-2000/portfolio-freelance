@@ -612,3 +612,99 @@
     transition: none;
   }
 }
+
+// ========================================
+// CHAUSSURE 3D — UNIQUEMENT DANS L'OFFRE PHOTO
+// Ajout isolé : aucune taille existante modifiée.
+// ========================================
+
+.offer-detail {
+  &__shoe-figure {
+    width: 100%;
+    max-width: 600px;
+    margin: 28px 0 0;
+  }
+
+  &__shoe-viewer {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    min-height: 260px;
+    overflow: hidden;
+    background: #f1e9e4;
+    border-radius: 12px;
+  }
+
+  &__shoe-canvas {
+    position: absolute;
+    inset: 0;
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: grab;
+
+      &:active {
+        cursor: grabbing;
+      }
+    }
+  }
+
+  &__shoe-launch {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1;
+    border: 1px solid $color-black;
+    border-radius: $radius-pill;
+    padding: 14px 20px;
+    background: $color-black;
+    color: $color-white;
+    font: $weight-semibold 0.875rem $font-sans;
+    cursor: pointer;
+    width: max-content;
+    max-width: calc(100% - 32px);
+    text-align: center;
+
+    &:focus-visible {
+      outline: 2px solid $color-coral;
+      outline-offset: 4px;
+    }
+
+    &:disabled {
+      cursor: progress;
+      opacity: 0.75;
+    }
+  }
+
+  &__shoe-instructions {
+    position: absolute;
+    z-index: 1;
+    right: 12px;
+    bottom: 12px;
+    left: 12px;
+    margin: 0;
+    padding: 9px 12px;
+    border-radius: $radius-pill;
+    background: rgba(247, 243, 236, 0.9);
+    color: $color-charcoal;
+    font-family: $font-sans;
+    font-size: 0.75rem;
+    text-align: center;
+    pointer-events: none;
+  }
+
+  &__shoe-error {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    left: 12px;
+    z-index: 1;
+    font: 0.75rem $font-sans;
+    color: $color-charcoal;
+    text-align: center;
+  }
+}
