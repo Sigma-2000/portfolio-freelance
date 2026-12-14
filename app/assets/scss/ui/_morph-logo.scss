@@ -4,6 +4,8 @@
   width: min(100%, 350px);
   aspect-ratio: 4 / 1;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
 
   &__base,
   &__target {
