@@ -14,7 +14,7 @@
 
   // MOBILE
   // 32px d'origine + 46px réservés à la pastille
-  padding: 16px var(--page-padding) 78px;
+  padding: 16px var(--page-padding) 48px;
   background: $color-ivory;
 
   // TABLETTE
@@ -316,7 +316,7 @@
   z-index: 3;
 
   left: 50%;
-  bottom: -44px;
+  bottom: -24px;
   transform: translateX(-50%);
 
   display: inline-flex;
@@ -345,6 +345,15 @@
   visibility: hidden;
   opacity: 0;
   transition: opacity 250ms ease;
+  @include respond-to("tablet") {
+    bottom: -44px;
+  }
+  @include respond-to("desktop") {
+    bottom: -34px;
+  }
+  @include respond-to("large-desktop") {
+    bottom: -54px;
+  }
 
   &.is-visible {
     visibility: visible;
