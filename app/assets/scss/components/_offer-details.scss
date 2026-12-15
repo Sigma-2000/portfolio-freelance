@@ -632,7 +632,6 @@
     min-height: 260px;
     overflow: hidden;
     background: #f1e9e4;
-    border-radius: 12px;
   }
 
   &__shoe-canvas {
@@ -660,7 +659,7 @@
     z-index: 1;
     border: 1px solid $color-black;
     border-radius: $radius-pill;
-    padding: 14px 20px;
+    padding: 6px 20px;
     background: $color-black;
     color: $color-white;
     font: $weight-semibold 0.875rem $font-sans;
@@ -706,5 +705,64 @@
     font: 0.75rem $font-sans;
     color: $color-charcoal;
     text-align: center;
+  }
+}
+// ========================================
+// APERÇU AVANT CHARGEMENT DU MODÈLE 3D
+// MOBILE FIRST
+// ========================================
+
+.offer-detail {
+  &__shoe-preview {
+    position: absolute;
+
+    // MOBILE : image légèrement remontée
+    top: 44%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    display: block;
+    width: 80%;
+    height: 80%;
+
+    object-fit: contain;
+    pointer-events: none;
+  }
+
+  // MOBILE : bouton en bas du cadre
+  &__shoe-launch {
+    top: auto;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  // TABLETTE ET DESKTOP : positions d'origine
+  @include respond-to("tablet") {
+    &__service-figure img {
+      width: 100%;
+      height: auto;
+      max-height: 420px;
+      padding: 12px; // Au lieu de 12px
+      object-fit: contain;
+    }
+    &__shoe-figure {
+      margin-inline: auto;
+    }
+    // Aperçu de la chaussure
+    &__shoe-preview {
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    &__shoe-launch {
+      bottom: 15px;
+    }
+  }
+  @include respond-to("desktop") {
+    &__shoe-figure {
+      margin-inline: 0;
+    }
   }
 }

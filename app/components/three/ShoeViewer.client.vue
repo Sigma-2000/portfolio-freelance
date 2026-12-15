@@ -16,7 +16,7 @@ async function explore() {
   error.value = false;
 
   try {
-    // Pas de Three.js ni de GLB téléchargés avant le clic.
+    // Three.js et le GLB restent chargés uniquement au clic.
     const [THREE, { GLTFLoader }, { OrbitControls }] = await Promise.all([
       import("three"),
       import("three/addons/loaders/GLTFLoader.js"),
@@ -25,7 +25,7 @@ async function explore() {
     if (destroyed) return;
 
     const gltf = await new GLTFLoader().loadAsync(
-      "/3d/chaussure-web-clean.glb",
+      "/3d/chaussure-web-lissage.glb",
     );
     if (destroyed) return;
 
@@ -50,58 +50,62 @@ async function explore() {
     const bounds = new THREE.Box3().setFromObject(model);
     const center = bounds.getCenter(new THREE.Vector3());
     const size = bounds.getSize(new THREE.Vector3());
-    // Centre le scan sans changer son orientation ni ses proportions.
-    //model.position.sub(center);
-    //scene.add(model);
     model.position.sub(center);
 
-    // Groupe permettant de réorienter le scan
     const shoePivot = new THREE.Group();
     shoePivot.add(model);
-
     // Présentation de profil
+    // shoePivot.rotation.y = Math.PI / 2;  // On voit la semelle
+    // shoePivot.rotation.y = -Math.PI / 2; // On voit le dessus
+
+    // Redressement de la chaussure
+    // shoePivot.rotation.x = 0;
+    // shoePivot.rotation.z = 0;
+
+    // Ancien angle testé :
+    // shoePivot.rotation.z = THREE.MathUtils.degToRad(-120);
     shoePivot.rotation.y = -Math.PI;
-    //shoePivot.rotation.y = Math.PI / 2; on voit la semelle
-    //shoePivot.rotation.y = -Math.PI / 2; on voit son dessus
-
-    // Redressement : commencer sans inclinaison supplémentaire
-    //shoePivot.rotation.x = 0;
     shoePivot.rotation.x = THREE.MathUtils.degToRad(22);
-    //shoePivot.rotation.z = 0;
-
     shoePivot.rotation.z = THREE.MathUtils.degToRad(-120);
 
-    //scene.add(shoePivot);
     const presentationPivot = new THREE.Group();
     presentationPivot.add(shoePivot);
     scene.add(presentationPivot);
 
     const radius = Math.max(size.length() / 2, 0.01);
-    /* const distance =
-      (radius / Math.sin(THREE.MathUtils.degToRad(camera.fov) / 2)) * 1.3;*/
     const distance =
-      (radius / Math.sin(THREE.MathUtils.degToRad(camera.fov) / 2)) * 0.9;
+      (radius / Math.sin(THREE.MathUtils.degToRad(camera.fov) / 2)) * 0.7;
     camera.near = Math.max(radius / 100, 0.001);
     camera.far = Math.max(distance + radius * 10, 100);
-    //camera.position.set(distance * 0.55, distance * 0.28, distance);
     camera.position.set(distance * 0.9, distance * 0.18, distance);
-    const viewAxis = camera.position.clone().normalize();
+    // Distance initiale, avant agrandissement : multiplicateur 1.3
+    // Plus le multiplicateur diminue, plus la chaussure apparaît grande.
+    // Anciennes valeurs testées : 1.3, 0.9, 0.8
+    // Réglage agrandi retenu : 0.7
 
+    // Ancienne position de caméra :
+    // camera.position.set(distance * 0.55, distance * 0.28, distance);
+    const viewAxis = camera.position.clone().normalize();
     presentationPivot.quaternion.setFromAxisAngle(
       viewAxis,
       THREE.MathUtils.degToRad(180),
     );
     camera.updateProjectionMatrix();
+    // Éclairage de départ :
+    // HemisphereLight(0xffffff, 0xcac1b8, 2.0)
+    // DirectionalLight principale : 1.8
+    // DirectionalLight opposée : 1.5
 
-    // Éclairage équilibré des deux faces sans modifier les textures du scan.
-    //scene.add(new THREE.HemisphereLight(0xffffff, 0xcac1b8, 2.5));
+    // Valeurs testées :
+    // HemisphereLight : 2.0 et 2.5
+    // KeyLight : 1.8 et 1.2
+    // FillLight : 1.5, 2.5 et 1.2
+
+    // Exposition préférée : 1.2
     scene.add(new THREE.HemisphereLight(0xffffff, 0xcac1b8, 2.5));
-    //1.8
     const keyLight = new THREE.DirectionalLight(0xffffff, 1.2);
     keyLight.position.set(3, 5, 6);
     scene.add(keyLight);
-
-    //const fillLight = new THREE.DirectionalLight(0xffffff, 2.5);
     const fillLight = new THREE.DirectionalLight(0xffffff, 1.2);
     fillLight.position.set(-4, 3, -5);
     scene.add(fillLight);
@@ -113,7 +117,12 @@ async function explore() {
     controls.enableDamping = false;
     controls.minPolarAngle = 0.01;
     controls.maxPolarAngle = Math.PI - 0.01;
-    controls.minDistance = radius * 1.2;
+    // Contrôle du zoom maximum :
+    // radius * 1.2 : zoom très rapproché
+    // radius * 1.5 : zoom rapproché
+    // radius * 1.8 : zoom modéré
+    // radius * 2.0 : limite retenue, moins de gros plans
+    controls.minDistance = radius * 2;
     controls.maxDistance = distance * 3;
     controls.target.set(0, 0, 0);
 
@@ -173,6 +182,18 @@ onBeforeUnmount(() => {
 <template>
   <figure class="offer-detail__shoe-figure">
     <div class="offer-detail__shoe-viewer">
+      <!-- Aperçu léger, visible avant le clic puis retiré après chargement. -->
+      <img
+        v-if="!loaded"
+        class="offer-detail__shoe-preview"
+        src="/3d/chaussure-apercu2.png"
+        alt="Chaussure bordeaux numérisée en photogrammétrie, vue de trois quarts"
+        width="641"
+        height="385"
+        loading="lazy"
+        decoding="async"
+      />
+
       <div ref="containerEl" class="offer-detail__shoe-canvas" />
 
       <button
@@ -190,16 +211,14 @@ onBeforeUnmount(() => {
         }}
       </button>
       <p v-if="error" class="offer-detail__shoe-error" role="alert">
-        Le modèle n'a pas pu être chargé. Vérifie le fichier
-        /3d/chaussure-web.glb.
+        Le modèle n'a pas pu être chargé.
       </p>
       <p v-if="loaded" class="offer-detail__shoe-instructions">
         Glisse pour tourner · Pince ou utilise la molette pour zoomer
       </p>
     </div>
     <figcaption class="offer-detail__service-caption">
-      Chaussure numérisée en photogrammétrie — modèle interactif manipulable à
-      360°.
+      De la capture photogrammétrique au web : explorez un objet réel à 360°.
     </figcaption>
   </figure>
 </template>

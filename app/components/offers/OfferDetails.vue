@@ -151,8 +151,9 @@ const otherFamilies = computed(() =>
             Parlons de votre <em>projet.</em>
           </h2>
           <p>
-            Chaque prestation se précise selon vos objectifs et le périmètre
-            nécessaire.
+            Vous avez une idée, un besoin précis ou simplement envie d'explorer
+            les possibilités ? Échangeons pour imaginer une solution adaptée à
+            votre projet.
           </p>
         </div>
         <NuxtLink class="offer-detail__contact-link" to="/#contact">
