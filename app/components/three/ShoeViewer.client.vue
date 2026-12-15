@@ -24,7 +24,9 @@ async function explore() {
     ]);
     if (destroyed) return;
 
-    const gltf = await new GLTFLoader().loadAsync("/3d/chaussure-web.glb");
+    const gltf = await new GLTFLoader().loadAsync(
+      "/3d/chaussure-web-clean.glb",
+    );
     if (destroyed) return;
 
     await nextTick();
