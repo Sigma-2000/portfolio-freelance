@@ -49,21 +49,60 @@ async function explore() {
     const center = bounds.getCenter(new THREE.Vector3());
     const size = bounds.getSize(new THREE.Vector3());
     // Centre le scan sans changer son orientation ni ses proportions.
+    //model.position.sub(center);
+    //scene.add(model);
     model.position.sub(center);
-    scene.add(model);
+
+    // Groupe permettant de réorienter le scan
+    const shoePivot = new THREE.Group();
+    shoePivot.add(model);
+
+    // Présentation de profil
+    shoePivot.rotation.y = -Math.PI;
+    //shoePivot.rotation.y = Math.PI / 2; on voit la semelle
+    //shoePivot.rotation.y = -Math.PI / 2; on voit son dessus
+
+    // Redressement : commencer sans inclinaison supplémentaire
+    //shoePivot.rotation.x = 0;
+    shoePivot.rotation.x = THREE.MathUtils.degToRad(22);
+    //shoePivot.rotation.z = 0;
+
+    shoePivot.rotation.z = THREE.MathUtils.degToRad(-120);
+
+    //scene.add(shoePivot);
+    const presentationPivot = new THREE.Group();
+    presentationPivot.add(shoePivot);
+    scene.add(presentationPivot);
 
     const radius = Math.max(size.length() / 2, 0.01);
+    /* const distance =
+      (radius / Math.sin(THREE.MathUtils.degToRad(camera.fov) / 2)) * 1.3;*/
     const distance =
-      (radius / Math.sin(THREE.MathUtils.degToRad(camera.fov) / 2)) * 1.3;
+      (radius / Math.sin(THREE.MathUtils.degToRad(camera.fov) / 2)) * 0.9;
     camera.near = Math.max(radius / 100, 0.001);
     camera.far = Math.max(distance + radius * 10, 100);
-    camera.position.set(distance * 0.55, distance * 0.28, distance);
+    //camera.position.set(distance * 0.55, distance * 0.28, distance);
+    camera.position.set(distance * 0.9, distance * 0.18, distance);
+    const viewAxis = camera.position.clone().normalize();
+
+    presentationPivot.quaternion.setFromAxisAngle(
+      viewAxis,
+      THREE.MathUtils.degToRad(180),
+    );
     camera.updateProjectionMatrix();
 
-    scene.add(new THREE.HemisphereLight(0xffffff, 0xb9a99a, 2.5));
-    const light = new THREE.DirectionalLight(0xffffff, 2.3);
-    light.position.set(3, 5, 6);
-    scene.add(light);
+    // Éclairage équilibré des deux faces sans modifier les textures du scan.
+    //scene.add(new THREE.HemisphereLight(0xffffff, 0xcac1b8, 2.5));
+    scene.add(new THREE.HemisphereLight(0xffffff, 0xcac1b8, 2.5));
+    //1.8
+    const keyLight = new THREE.DirectionalLight(0xffffff, 1.2);
+    keyLight.position.set(3, 5, 6);
+    scene.add(keyLight);
+
+    //const fillLight = new THREE.DirectionalLight(0xffffff, 2.5);
+    const fillLight = new THREE.DirectionalLight(0xffffff, 1.2);
+    fillLight.position.set(-4, 3, -5);
+    scene.add(fillLight);
 
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableRotate = true;

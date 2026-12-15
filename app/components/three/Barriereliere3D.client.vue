@@ -342,8 +342,9 @@ onMounted(() => {
         directions[k] = Math.random() - 0.5;
         //directions[k + 1] = Math.random() * 1.3 - 0.25;
         //directions[k + 1] = 0.5 + Math.random() * 2.2; plus en hauteur
+        //0.8 *1.8
         directions[k + 1] = IS_MOBILE
-          ? 0.8 + Math.random() * 1.8
+          ? 0.5 + Math.random() * 2.2
           : Math.random() * 1.3 - 0.25;
         directions[k + 2] = Math.random() - 0.5;
       }
