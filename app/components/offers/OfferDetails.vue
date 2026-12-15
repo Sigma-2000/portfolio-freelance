@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { OfferFamily } from "~/data/offers";
 import { offerFamilies } from "~/data/offers";
+import ShoeViewer from "~/components/three/ShoeViewer.client.vue";
 
 const props = defineProps<{ family: OfferFamily }>();
 const otherFamilies = computed(() =>
@@ -84,6 +85,16 @@ const otherFamilies = computed(() =>
               {{ offer.imageCaption }}
             </figcaption>
           </figure>
+
+          <!-- Uniquement pour la prestation photogrammétrie. -->
+          <ClientOnly v-if="offer.id === '3d-photogrammetrie'">
+            <ShoeViewer />
+            <template #fallback>
+              <div class="offer-detail__shoe-figure" aria-hidden="true">
+                <div class="offer-detail__shoe-viewer" />
+              </div>
+            </template>
+          </ClientOnly>
         </div>
 
         <div class="offer-detail__service-main">
@@ -140,8 +151,9 @@ const otherFamilies = computed(() =>
             Parlons de votre <em>projet.</em>
           </h2>
           <p>
-            Chaque prestation se précise selon vos objectifs et le périmètre
-            nécessaire.
+            Vous avez une idée, un besoin précis ou simplement envie d'explorer
+            les possibilités ? Échangeons pour imaginer une solution adaptée à
+            votre projet.
           </p>
         </div>
         <NuxtLink class="offer-detail__contact-link" to="/#contact">
